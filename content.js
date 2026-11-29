@@ -806,7 +806,12 @@ function fillGallery(projects) {
 
   const oldNames = { portrait: "Portrait", fashion: "Fashion", product: "Product", bridal: "Bridal" };
   function categoriesOf(p) {
-    if (Array.isArray(p.categories) && p.categories.length) return p.categories.filter(Boolean).map(String);
+        const tidy = function (c) {
+      c = String(c).replace(/\.json$/i, "");
+      if (!/[-_]/.test(c) && c !== c.toLowerCase()) return c;
+      return c.split(/[-_]/).map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(" ");
+    };
+    if (Array.isArray(p.categories) && p.categories.length) return p.categories.filter(Boolean).map(tidy);
     if (p.category) return [oldNames[p.category] || String(p.category)];
     return [];
   }
