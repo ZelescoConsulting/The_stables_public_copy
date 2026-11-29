@@ -3053,7 +3053,7 @@ html.menu-open .site-menu {
 .button:focus-visible::after,
 .button:active::after {
   color: var(--btn-arrow-hover);
-  transform: translateX(5px);
+  transform: translateX(3px);
 }
 
 .button:focus-visible {
