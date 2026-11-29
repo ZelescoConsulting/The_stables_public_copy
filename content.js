@@ -373,7 +373,7 @@ function fillAbout(about) {
       if (full) {
         if (media.full_link) {
           full.href = media.full_link;
-          full.innerHTML = esc(media.full_link_label || "Watch the full episode") + " &rarr;";
+          full.innerHTML = esc(media.full_link_label || "Watch the full episode");
         } else {
           full.hidden = true;
         }
@@ -435,7 +435,7 @@ function fillHomeEvents(events) {
           "<p>" + esc(e.description) + "</p>" +
           (facts ? "<p>" + facts + "</p>" : "") +
           '<div class="featured-actions">' +
-            '<a href="' + registerLink(e.title) + '" class="button button-dark">Register interest &rarr;</a>' +
+            '<a href="' + registerLink(e.title) + '" class="button button-dark button-main">Register interest</a>' +
             '<a href="events#' + slug(e.title) + '" class="text-link">Event details &rarr;</a>' +
           "</div>" +
         "</div>" +
@@ -525,7 +525,7 @@ function fillEventList(events) {
               (e.host ? "<li><strong>Host</strong> " + esc(e.host) + "</li>" : "") +
               (e.cost ? "<li><strong>Cost</strong> " + esc(e.cost) + "</li>" : "") +
             "</ul>" +
-            '<a href="' + registerLink(e.title) + '" class="button button-dark">Register interest &rarr;</a>' +
+            '<a href="' + registerLink(e.title) + '" class="button button-dark button-main">Register interest</a>' +
           "</div>" +
         "</div>" +
       "</article>"
@@ -618,7 +618,7 @@ function fillAlbums(albums) {
           (meta ? '<p class="album-when">' + meta + "</p>" : "") +
           "<h3>" + esc(a.title) + "</h3>" +
           (a.description ? '<p class="album-about">' + esc(a.description) + "</p>" : "") +
-          '<button class="album-open album-view" type="button">View the album &rarr;</button>' +
+          '<button class="album-open album-view button button-light" type="button">View the album</button>' +
         "</div>" +
         '<div class="album-photos" hidden>' +
           photos.map(function (p, n) {
@@ -682,8 +682,6 @@ function fillAlbums(albums) {
   }
 }
 
-const GALLERY_FILTERS_SHOWN = 6;
-
 function categorySlug(name) {
   return String(name).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "other";
 }
@@ -712,6 +710,8 @@ function fillGallery(projects) {
     const cats = categoriesOf(p);
     const eyebrow = cats.concat(p.space ? [p.space] : []).map(esc).join(" &middot; ");
 
+    const tag = eyebrow ? '<span class="project-tag" aria-hidden="true">' + eyebrow + "</span>" : "";
+
     const extras = [].concat(p.photos || []).filter(Boolean);
     const all = extras.length ? [p.photo].concat(extras).filter(Boolean) : [];
 
@@ -719,6 +719,7 @@ function fillGallery(projects) {
       ? '<button class="album-open project-open" type="button" aria-label="See all ' + all.length + ' photos">' +
           '<span class="project-media">' +
             imgTag(p.photo || extras[0], 900, p.photo_description) +
+            tag +
             '<span class="album-count">' + all.length + " photos</span>" +
           "</span>" +
         "</button>" +
@@ -727,13 +728,13 @@ function fillGallery(projects) {
             return '<img data-src="' + esc(photoUrl(src, 1600)) + '" alt="' + esc(p.title + ", photo " + (n + 1)) + '">';
           }).join("") +
         "</div>"
-      : '<div class="project-media">' + imgTag(p.photo || extras[0], 900, p.photo_description) + "</div>";
+      : '<div class="project-media">' + imgTag(p.photo || extras[0], 900, p.photo_description) + tag + "</div>";
 
     return (
       '<article class="project reveal' + (all.length ? " album" : "") + '"' +
         ' data-categories="' + esc(cats.map(categorySlug).join(" ")) + '"' + delay(i) + ">" +
         picture +
-        (eyebrow ? '<p class="eyebrow eyebrow-dark">' + eyebrow + "</p>" : "") +
+        (eyebrow ? '<p class="eyebrow eyebrow-dark project-eyebrow">' + eyebrow + "</p>" : "") +
         "<h3>" + esc(p.title) + "</h3>" +
         (p.photographer ? '<p class="project-credit">Photographed by ' + esc(p.photographer) + "</p>" : "") +
         (p.link ? '<a href="' + esc(p.link) + '" class="text-link" target="_blank" rel="noopener">View their work &rarr;</a>' : "") +
@@ -748,28 +749,31 @@ function fillGallery(projects) {
     list.forEach(function (p) {
       categoriesOf(p).forEach(function (name) { counts[name] = (counts[name] || 0) + 1; });
     });
-    const names = Object.keys(counts).sort(function (a, b) {
-      return counts[b] - counts[a] || a.localeCompare(b);
-    });
-    const button = function (name, slug, count, active) {
-      return '<button class="filter-button' + (active ? " is-active" : "") + '" type="button" data-filter="' + esc(slug) + '"' +
-        ' aria-pressed="' + (active ? "true" : "false") + '">' + esc(name) +
-        ' <span class="filter-count">' + count + "</span></button>";
+    const names = Object.keys(counts).sort(function (a, b) { return a.localeCompare(b); });
+    const option = function (name, slug, count, active) {
+      return '<li><button class="filter-button' + (active ? " is-active" : "") + '" type="button" data-filter="' + esc(slug) + '"' +
+        ' aria-pressed="' + (active ? "true" : "false") + '">' +
+        '<span class="filter-name">' + esc(name) + "</span>" +
+        ' <span class="filter-count">' + count + "</span></button></li>";
     };
-    const first = names.slice(0, GALLERY_FILTERS_SHOWN);
-    const rest = names.slice(GALLERY_FILTERS_SHOWN);
-    filters.innerHTML = button("All", "all", list.length, true) +
-      first.map(function (n) { return button(n, categorySlug(n), counts[n], false); }).join("") +
-      (rest.length
-        ? '<div class="filter-more">' +
-            '<button class="filter-button filter-more-toggle" type="button" aria-expanded="false" aria-controls="filter-more-list">' +
-              '<span class="filter-more-label">More</span> <span class="filter-more-arrow" aria-hidden="true">&#9662;</span>' +
-            "</button>" +
-            '<div class="filter-more-list" id="filter-more-list" hidden>' +
-              rest.map(function (n) { return button(n, categorySlug(n), counts[n], false); }).join("") +
-            "</div>" +
-          "</div>"
-        : "");
+    filters.hidden = names.length === 0;
+    filters.innerHTML =
+      '<button class="gf-open" type="button" aria-expanded="false" aria-controls="gf-list">' +
+        '<span class="gf-icon" aria-hidden="true"><i></i><i></i><i></i></span>Filter' +
+      "</button>" +
+      '<div class="gf-drop" hidden>' +
+        '<span class="gf-label" id="gf-label">Show</span>' +
+        '<button class="gf-current" type="button" aria-expanded="false" aria-controls="gf-list" aria-describedby="gf-label">' +
+          '<span class="gf-current-name">All work</span>' +
+          ' <span class="filter-count gf-current-count">' + list.length + "</span>" +
+          '<span class="gf-arrow" aria-hidden="true">&#9662;</span>' +
+        "</button>" +
+        '<ul class="gf-list" id="gf-list" hidden>' +
+          option("All work", "all", list.length, true) +
+          names.map(function (n) { return option(n, categorySlug(n), counts[n], false); }).join("") +
+        "</ul>" +
+        '<button class="gf-clear" type="button" hidden>Clear <span aria-hidden="true">&times;</span></button>' +
+      "</div>";
   }
 
   if (!grid.parentElement.querySelector(".gallery-more")) {
@@ -784,6 +788,108 @@ function fillGallery(projects) {
         "</button>" +
       "</div>");
   }
+}
+
+const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July",
+  "August", "September", "October", "November", "December"];
+
+function spotlightMonth(s) {
+  if (!s.month) return "";
+  const d = readDate(s.month);
+  return isNaN(d) ? "" : MONTH_NAMES[d.getMonth()] + " " + d.getFullYear();
+}
+
+function fillSpotlight(list) {
+  const section = document.querySelector(".potm");
+  if (!section) return;
+  const now = new Date();
+  const thisMonth = now.getFullYear() * 12 + now.getMonth();
+  const monthNumber = function (s) {
+    if (!s.month) return -Infinity;
+    const d = readDate(s.month);
+    return d.getFullYear() * 12 + d.getMonth();
+  };
+  const items = shown(list).filter(function (s) {
+    return s.photographer && s.photo && monthNumber(s) <= thisMonth;
+  }).sort(function (a, b) { return monthNumber(b) - monthNumber(a); });
+
+  section.hidden = items.length === 0;
+  if (!items.length) return;
+
+  function show(index) {
+    const s = items[index];
+    const extras = [].concat(s.photos || []).filter(Boolean).slice(0, 3);
+    const all = [s.photo].concat(extras);
+    const month = spotlightMonth(s);
+    const meta = [s.shoot_type, s.space ? "shot in " + s.space : ""].filter(Boolean).map(esc).join(" &middot; ");
+    const name = esc(s.photographer);
+    const alt = s.photo_description || "Work by " + s.photographer;
+
+    section.querySelector(".potm-feature").innerHTML =
+      '<div class="potm-inner album">' +
+        '<button class="album-open potm-photo" type="button" aria-label="' + esc("See " + s.photographer + "'s photos, full screen") + '">' +
+          imgTag(s.photo, 1400, alt) +
+        "</button>" +
+        '<div class="potm-text">' +
+          '<p class="potm-eyebrow">Photographer of the month</p>' +
+          (month ? '<p class="potm-month">' + esc(month) + "</p>" : "") +
+          '<h2 class="potm-name">' + name + "</h2>" +
+          (meta ? '<p class="potm-meta">' + meta + "</p>" : "") +
+          (s.description ? '<div class="potm-body">' + paragraphs(s.description) + "</div>" : "") +
+          (extras.length
+            ? '<div class="potm-thumbs">' + extras.map(function (src, n) {
+                return '<button class="album-open potm-thumb" type="button" data-start="' + (n + 1) + '"' +
+                  ' aria-label="' + esc("Photo " + (n + 2) + " by " + s.photographer) + '">' +
+                  imgTag(src, 400, "") + "</button>";
+              }).join("") + "</div>"
+            : "") +
+          '<div class="potm-links">' +
+            (s.link ? '<a href="' + esc(s.link) + '" class="button button-light" target="_blank" rel="noopener">View their work</a>' : "") +
+            (items.length > 1
+              ? '<button class="potm-past-toggle" type="button" aria-expanded="false" aria-controls="potm-past">Past photographers of the month</button>'
+              : "") +
+          "</div>" +
+          '<div class="album-photos" hidden>' +
+            all.map(function (src, n) {
+              return '<img data-src="' + esc(photoUrl(src, 1600)) + '" alt="' + esc(s.photographer + ", photo " + (n + 1)) + '">';
+            }).join("") +
+          "</div>" +
+        "</div>" +
+      "</div>";
+
+    const past = section.querySelector(".potm-past");
+    past.innerHTML =
+      '<p class="potm-eyebrow">Past photographers of the month</p>' +
+      '<ul class="potm-past-list">' +
+        items.map(function (p, n) {
+          if (n === index) return "";
+          return '<li><button class="potm-past-item" type="button" data-index="' + n + '">' +
+            imgTag(p.photo, 300, "") +
+            '<span class="potm-past-name">' + esc(p.photographer) + "</span>" +
+            '<span class="potm-past-month">' + esc(spotlightMonth(p)) + "</span>" +
+          "</button></li>";
+        }).join("") +
+      "</ul>";
+  }
+
+  show(0);
+
+  section.addEventListener("click", function (event) {
+    const toggle = event.target.closest(".potm-past-toggle");
+    const past = section.querySelector(".potm-past");
+    if (toggle) {
+      const open = past.hidden;
+      past.hidden = !open;
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+      return;
+    }
+    const pick = event.target.closest(".potm-past-item");
+    if (pick) {
+      show(Number(pick.dataset.index));
+      past.hidden = true;
+      section.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  });
 }
 
 function fillSpaces(spaces) {
@@ -905,6 +1011,7 @@ function fillStories(stories) {
     events: !!document.querySelector(".next-event, .event-list"),
     albums: !!document.querySelector(".album-grid"),
     gallery: !!document.querySelector(".project-grid"),
+    spotlight: !!document.querySelector(".potm"),
     spaces: !!document.querySelector(".space-panel, .space-screen"),
     stories: !!document.querySelector(".highlights"),
     faq: !!document.querySelector(".faq")
@@ -925,6 +1032,7 @@ function fillStories(stories) {
       function () { fillEventList(data.events); },
       function () { fillAlbums(data.albums); },
       function () { fillGallery(data.gallery); },
+      function () { fillSpotlight(data.spotlight); },
       function () { fillSpaces(data.spaces); },
       function () { fillFaq(data.faq); },
       function () { fillStories(data.stories); }

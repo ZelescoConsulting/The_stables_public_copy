@@ -58,13 +58,32 @@
       <p class="page-hero-intro">Work created in our spaces by the photographers who shoot here.</p>
     </section>
 
+    <section class="potm" aria-label="Photographer of the month" hidden>
+      <div class="potm-feature"></div>
+      <div class="potm-past" id="potm-past" hidden></div>
+    </section>
+
     <section class="gallery">
+      <div class="gallery-head reveal">
+        <p class="eyebrow eyebrow-dark">From our community</p>
+        <h2>Recent shoots at The Stables.</h2>
+        <p class="gallery-intro">Work by photographers who&rsquo;ve hired the House, the Stables and the Garden.</p>
+      </div>
+
       <div class="gallery-filters reveal" role="group" aria-label="Filter projects">
-        <button class="filter-button is-active" data-filter="all" aria-pressed="true">All</button>
-        <button class="filter-button" data-filter="portrait" aria-pressed="false">Portrait</button>
-        <button class="filter-button" data-filter="fashion" aria-pressed="false">Fashion</button>
-        <button class="filter-button" data-filter="product" aria-pressed="false">Product</button>
-        <button class="filter-button" data-filter="bridal" aria-pressed="false">Bridal</button>
+        <button class="gf-open" type="button" aria-expanded="false" aria-controls="gf-list"><span class="gf-icon" aria-hidden="true"><i></i><i></i><i></i></span>Filter</button>
+        <div class="gf-drop" hidden>
+          <span class="gf-label" id="gf-label">Show</span>
+          <button class="gf-current" type="button" aria-expanded="false" aria-controls="gf-list" aria-describedby="gf-label"><span class="gf-current-name">All work</span> <span class="filter-count gf-current-count">10</span><span class="gf-arrow" aria-hidden="true">&#9662;</span></button>
+          <ul class="gf-list" id="gf-list" hidden>
+            <li><button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true"><span class="filter-name">All work</span> <span class="filter-count">10</span></button></li>
+            <li><button class="filter-button" type="button" data-filter="bridal" aria-pressed="false"><span class="filter-name">Bridal</span> <span class="filter-count">2</span></button></li>
+            <li><button class="filter-button" type="button" data-filter="fashion" aria-pressed="false"><span class="filter-name">Fashion</span> <span class="filter-count">3</span></button></li>
+            <li><button class="filter-button" type="button" data-filter="portrait" aria-pressed="false"><span class="filter-name">Portrait</span> <span class="filter-count">3</span></button></li>
+            <li><button class="filter-button" type="button" data-filter="product" aria-pressed="false"><span class="filter-name">Product</span> <span class="filter-count">1</span></button></li>
+          </ul>
+          <button class="gf-clear" type="button" hidden>Clear <span aria-hidden="true">&times;</span></button>
+        </div>
       </div>
 
       <div class="project-grid">

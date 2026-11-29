@@ -671,9 +671,9 @@ function makeBooker(box, cal) {
         '<label class="field"><span>' + (needsApproval ? "About your shoot" : "Anything we should know?") +
           ' <em>(optional)</em></span><textarea name="notes" rows="3"></textarea></label>' +
         '<div class="booker-actions">' +
-          '<button class="button button-cream" type="submit">' +
-            (needsApproval ? "Send request &rarr;" : "Book tour &rarr;") + "</button>" +
-          '<button class="button button-light" type="button" data-back>Back</button>' +
+          '<button class="button button-cream button-main" type="submit">' +
+            (needsApproval ? "Send request" : "Book tour") + "</button>" +
+          '<button class="button button-light button-back" type="button" data-back>Back</button>' +
         "</div>" +
       "</form>";
 
@@ -720,7 +720,7 @@ function makeBooker(box, cal) {
         .catch(function (error) {
           console.warn("Booking not sent:", error);
           button.disabled = false;
-          button.innerHTML = needsApproval ? "Send request &rarr;" : "Book tour &rarr;";
+          button.innerHTML = needsApproval ? "Send request" : "Book tour";
           let problem = form.querySelector(".form-error");
           if (!problem) {
             problem = document.createElement("p");
