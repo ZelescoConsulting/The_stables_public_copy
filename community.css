@@ -3046,7 +3046,7 @@ html.menu-open .site-menu {
 .button:focus-visible,
 .button:active {
   color: var(--btn-hover) !important;
-  scale: 1.06;
+  scale: 1.02;
 }
 
 .button:hover::after,

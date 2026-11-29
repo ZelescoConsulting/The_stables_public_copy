@@ -622,7 +622,7 @@ function makeBooker(box, cal) {
       wrap.appendChild(heading);
       const hint = document.createElement("p");
       hint.className = "slot-empty";
-      hint.textContent = "Days with a ring around them have times free.";
+      hint.textContent = "Days with a line under them have times free.";
       wrap.appendChild(hint);
       return wrap;
     }
