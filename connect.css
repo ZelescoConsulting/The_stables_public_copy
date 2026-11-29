@@ -62,11 +62,11 @@
   align-items: center;
   gap: 0.6rem 1.1rem;
   padding-top: 1.1rem;
-  border-top: 1px solid rgba(201, 162, 107, 0.45);
+  border-top: 1px solid rgba(214, 178, 100, 0.45);
   font-size: 0.78rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #d9c9b4;
+  color: #E3D6BF;
   transition: opacity 0.35s ease;
 }
 
@@ -95,7 +95,7 @@
 }
 
 .cx-open.is-closed .cx-dot {
-  background-color: #a39d94;
+  background-color: #9A8F80;
 }
 
 .cx-horse {
@@ -124,9 +124,9 @@
   z-index: 0;
   pointer-events: none;
   background:
-    linear-gradient(to bottom, rgba(42, 41, 43, 0.6) 0, rgba(42, 41, 43, 0) 32%),
-    linear-gradient(to top, var(--color-ink) 0, rgba(42, 41, 43, 0) 35%),
-    linear-gradient(to right, var(--color-ink) 30%, rgba(42, 41, 43, 0.55) 55%, rgba(42, 41, 43, 0.1) 100%);
+    linear-gradient(to bottom, rgba(28, 28, 28, 0.6) 0, rgba(28, 28, 28, 0) 32%),
+    linear-gradient(to top, var(--color-ink) 0, rgba(28, 28, 28, 0) 35%),
+    linear-gradient(to right, var(--color-ink) 30%, rgba(28, 28, 28, 0.55) 55%, rgba(28, 28, 28, 0.1) 100%);
 }
 
 .cx-hero.has-photo .cx-hero-inner {
@@ -156,7 +156,7 @@
 
   .cx-hero.has-photo::after {
     background:
-      linear-gradient(to top, var(--color-ink) 0, rgba(42, 41, 43, 0.75) 45%, rgba(42, 41, 43, 0.45) 100%);
+      linear-gradient(to top, var(--color-ink) 0, rgba(28, 28, 28, 0.75) 45%, rgba(28, 28, 28, 0.45) 100%);
   }
 }
 
@@ -204,7 +204,7 @@
   flex-direction: column;
   justify-content: center;
   padding: 6rem max(var(--gutter), 8vw) 3rem;
-  background-color: rgba(223, 192, 182, 0.88);
+  background-color: rgba(245, 240, 225, 0.88);
   -webkit-backdrop-filter: blur(8px);
           backdrop-filter: blur(8px);
   color: var(--color-ink);
@@ -235,11 +235,11 @@
 }
 
 .cx-option-list li {
-  border-top: 1px solid rgba(42, 41, 43, 0.18);
+  border-top: 1px solid rgba(28, 28, 28, 0.18);
 }
 
 .cx-option-list li:last-child {
-  border-bottom: 1px solid rgba(42, 41, 43, 0.18);
+  border-bottom: 1px solid rgba(28, 28, 28, 0.18);
 }
 
 .cx-option {
@@ -361,7 +361,7 @@ body.cx-panel-open {
 
 .space-choice {
   padding: 0.8rem 1.6rem;
-  border: 1px solid rgba(42, 41, 43, 0.4);
+  border: 1px solid rgba(28, 28, 28, 0.4);
   background: none;
   color: var(--color-ink);
   font-family: var(--font-heading);
@@ -381,8 +381,8 @@ body.cx-panel-open {
 }
 
 .booker {
-  border: 1px solid rgba(42, 41, 43, 0.2);
-  background-color: rgba(226, 216, 202, 0.45);
+  border: 1px solid rgba(28, 28, 28, 0.2);
+  background-color: rgba(245, 240, 225, 0.45);
   padding: 2rem;
 }
 
@@ -394,7 +394,7 @@ body.cx-panel-open {
   gap: 1rem;
   padding-bottom: 1.5rem;
   margin-bottom: 1.5rem;
-  border-bottom: 1px solid rgba(42, 41, 43, 0.15);
+  border-bottom: 1px solid rgba(28, 28, 28, 0.15);
 }
 
 .booker-name {
@@ -411,7 +411,7 @@ body.cx-panel-open {
 
 .pill {
   padding: 0.55rem 1rem;
-  border: 1px solid rgba(42, 41, 43, 0.35);
+  border: 1px solid rgba(28, 28, 28, 0.35);
   border-radius: 999px;
   background: none;
   color: var(--color-ink);
@@ -453,7 +453,7 @@ body.cx-panel-open {
 .cal-nav {
   width: 2.4rem;
   height: 2.4rem;
-  border: 1px solid rgba(42, 41, 43, 0.35);
+  border: 1px solid rgba(28, 28, 28, 0.35);
   border-radius: 50%;
   background: none;
   color: var(--color-ink);
@@ -493,7 +493,7 @@ body.cx-panel-open {
 }
 
 .cal-day.has-times {
-  border-color: rgba(42, 41, 43, 0.35);
+  border-color: rgba(28, 28, 28, 0.35);
 }
 
 .cal-day.has-times:hover {
@@ -614,7 +614,7 @@ body.cx-panel-open {
 
 .enquiry-form,
 #enquiry-done {
-  background-color: rgba(226, 216, 202, 0.55);
+  background-color: rgba(245, 240, 225, 0.55);
   padding: 2.5rem;
 }
 
@@ -643,7 +643,7 @@ body.cx-panel-open {
 .field textarea {
   width: 100%;
   padding: 0.75rem 0.9rem;
-  border: 1px solid rgba(42, 41, 43, 0.3);
+  border: 1px solid rgba(28, 28, 28, 0.3);
   background-color: rgba(255, 255, 255, 0.35);
   color: var(--color-ink);
   font-family: var(--font-body);
@@ -692,7 +692,7 @@ body.cx-panel-open {
   padding: 4.5rem var(--gutter);
   background-color: var(--color-cream);
   color: var(--color-ink);
-  border-top: 1px solid rgba(42, 41, 43, 0.12);
+  border-top: 1px solid rgba(28, 28, 28, 0.12);
 }
 
 .cx-newsletter h2 {
@@ -806,7 +806,7 @@ body.cx-panel-open {
   font-size: 0.72rem;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: rgba(226, 216, 202, 0.62);
+  color: rgba(245, 240, 225, 0.62);
   transition: color 0.3s ease, border-color 0.3s ease;
 }
 
@@ -836,7 +836,7 @@ body.cx-panel-open {
 }
 
 .booker-top {
-  border-bottom-color: rgba(226, 216, 202, 0.15);
+  border-bottom-color: rgba(245, 240, 225, 0.15);
 }
 
 .pill,
@@ -847,7 +847,7 @@ body.cx-panel-open {
 
 .pill,
 .cal-nav {
-  border-color: rgba(226, 216, 202, 0.35);
+  border-color: rgba(245, 240, 225, 0.35);
 }
 
 .pill:hover,
@@ -863,7 +863,7 @@ body.cx-panel-open {
 }
 
 .cal-day.has-times {
-  border-color: rgba(226, 216, 202, 0.35);
+  border-color: rgba(245, 240, 225, 0.35);
 }
 
 .cal-weekday,
@@ -871,7 +871,7 @@ body.cx-panel-open {
 .booker-footnote,
 .booker-loading,
 .booker .connect-small {
-  color: rgba(226, 216, 202, 0.7);
+  color: rgba(245, 240, 225, 0.7);
 }
 
 .booker-done h3 {
@@ -879,14 +879,14 @@ body.cx-panel-open {
 }
 
 .booker .field span {
-  color: rgba(226, 216, 202, 0.75);
+  color: rgba(245, 240, 225, 0.75);
 }
 
 .booker .field input,
 .booker .field select,
 .booker .field textarea {
-  border-color: rgba(226, 216, 202, 0.3);
-  background-color: rgba(226, 216, 202, 0.06);
+  border-color: rgba(245, 240, 225, 0.3);
+  background-color: rgba(245, 240, 225, 0.06);
   color: var(--color-cream);
 }
 
@@ -936,7 +936,7 @@ body.cx-panel-open {
 
 .space-choice:hover,
 .space-choice:focus-visible {
-  border-color: rgba(131, 38, 48, 0.35);
+  border-color: rgba(123, 46, 64, 0.35);
   color: var(--color-crimson);
 }
 
@@ -969,7 +969,7 @@ body.cx-panel-open {
 
 .pill:hover,
 .pill:focus-visible {
-  border-color: rgba(201, 162, 107, 0.45);
+  border-color: rgba(214, 178, 100, 0.45);
   color: var(--color-gold);
 }
 
@@ -996,7 +996,7 @@ body.cx-panel-open {
   bottom: 18%;
   width: 1.1em;
   height: 1px;
-  background-color: rgba(226, 216, 202, 0.4);
+  background-color: rgba(245, 240, 225, 0.4);
   transform: translateX(-50%);
   transition: background-color 0.2s ease;
 }

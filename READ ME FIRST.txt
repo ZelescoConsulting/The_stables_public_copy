@@ -1,0 +1,47 @@
+THE STABLES: FOUNDER'S BRAND UPDATE (29 November 2026)
+
+This follows the founder's Visual Identity & Style Guide and website
+brief. It is built on the code you uploaded today (the live site),
+so it includes everything from the earlier zips, plus the
+spaces.html and stories.html fix.
+
+1. UPLOAD
+   Upload everything here to the MASTER repository
+   (ZelescoConsulting/The_Stables_of_Melbourne_final), each file into
+   the same folder it sits in here, replacing the old copy. Then
+   delete this text file from the upload.
+   .pages.yml is a hidden file: on a Mac press Cmd+Shift+. to see it.
+
+2. DELETE THESE THREE FILES in the master repository
+   (open each on GitHub, then the ... menu > Delete file):
+     content/spotlight/2026-11-29-120000-photographer-name.json
+     content/spotlight.json
+     content/gallery-categories/portrait.json
+   (Photographer of the month is gone, and "Portrait" is now
+   "Portraits".)
+
+3. CAL.COM
+   Hire the studio now uses the Cal.com page that was set up for the
+   House. The Stables and Garden booking pages on Cal.com are no
+   longer used and can be switched off there.
+
+GitHub publishes the website by itself a minute or two after the
+upload. Check it on a phone and a computer once it's live.
+
+What changed
+  - Her palette everywhere a colour is written; Playfair Display and
+    Raleway; Great Vibes for her signature. The studio name keeps
+    its script font and the knight crest stays.
+  - Three offerings instead of three spaces; new menu.
+  - New pages: Creative Shoots (creative-shoots.html) and Community
+    & Giving Back (community.html, in the footer).
+  - spaces.html is now Studio Hire & Co-Working, with the booking
+    calendar; the rates stay hidden until "Show the rates on the
+    website" is Yes in Pages CMS.
+  - events.html is Events & Experiences; stories.html is Share Your
+    Voice; Book & Connect has Book a tour and Send a message.
+  - Gallery: her paragraph, her categories as a row of buttons,
+    Submit your work; Photographer of the month removed.
+  - About and homepage: the brief's wording in the existing layouts.
+  - Pages CMS updated to match.
+  - The two Christmas events are saved as drafts (Show: No).

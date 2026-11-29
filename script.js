@@ -55,7 +55,7 @@ const hero = document.querySelector(".hero");
         el = el.parentElement;
       }
     }
-    return [223, 192, 182];
+    return [245, 240, 225];
   }
 
   function same(a, b) { return a[0] === b[0] && a[1] === b[1] && a[2] === b[2]; }
@@ -90,7 +90,7 @@ const hero = document.querySelector(".hero");
         rgba(bottomColour) + " " + edge + "px, " + rgba(bottomColour) + " 100%)";
     }
 
-    const mid = overHero ? [42, 41, 43] : colourAt(h / 2);
+    const mid = overHero ? [28, 28, 28] : colourAt(h / 2);
     const lum = (0.2126 * mid[0] + 0.7152 * mid[1] + 0.0722 * mid[2]) / 255;
     header.dataset.tone = lum > 0.5 ? "light" : (mid[0] > mid[1] + 35 ? "wine" : "dark");
   }
@@ -501,12 +501,6 @@ const GALLERY_PAGE = 12;
 
   const moreBox = document.querySelector(".gallery-more");
   const moreButton = moreBox && moreBox.querySelector(".gallery-more-button");
-  const openButton = filters.querySelector(".gf-open");
-  const drop = filters.querySelector(".gf-drop");
-  const current = filters.querySelector(".gf-current");
-  const list = filters.querySelector(".gf-list");
-  const clear = filters.querySelector(".gf-clear");
-  const spotlight = document.querySelector(".potm");
   let filter = "all";
   let showing = GALLERY_PAGE;
 
@@ -605,104 +599,16 @@ const GALLERY_PAGE = 12;
     layoutRows();
   }
 
-  function setList(open) {
-    if (!list) return;
-    list.hidden = !open;
-    current.setAttribute("aria-expanded", open ? "true" : "false");
-    openButton.setAttribute("aria-expanded", open ? "true" : "false");
-  }
-
-  function setFolded(folded) {
-    if (!drop) return;
-    openButton.hidden = !folded;
-    drop.hidden = folded;
-  }
-
-  function closeList(returnFocus) {
-    if (!list || list.hidden) return;
-    setList(false);
-    if (filter === "all") {
-      setFolded(true);
-      if (returnFocus) openButton.focus();
-    } else if (returnFocus) {
-      current.focus();
-    }
-  }
-
-  function setSpotlight(visible) {
-    if (!spotlight || spotlight.dataset.empty === "yes") return;
-    if (spotlight.hidden === !visible) return;
-    const before = filters.getBoundingClientRect().top;
-    spotlight.hidden = !visible;
-    const after = filters.getBoundingClientRect().top;
-    window.scrollBy(0, after - before);
-  }
-
-  function choose(button) {
+  filters.addEventListener("click", function (event) {
+    const button = event.target.closest(".filter-button[data-filter]");
+    if (!button) return;
     filter = button.dataset.filter;
     showing = GALLERY_PAGE;
     filters.querySelectorAll(".filter-button[data-filter]").forEach(function (b) {
       b.classList.toggle("is-active", b === button);
       b.setAttribute("aria-pressed", b === button ? "true" : "false");
     });
-    if (current) {
-      current.querySelector(".gf-current-name").textContent = button.querySelector(".filter-name").textContent;
-      current.querySelector(".gf-current-count").textContent = button.querySelector(".filter-count").textContent;
-    }
-    if (clear) clear.hidden = filter === "all";
-    setList(false);
-    if (filter === "all") {
-      setFolded(true);
-      openButton.focus();
-    } else {
-      current.focus();
-    }
-    setSpotlight(filter === "all");
     apply(false);
-  }
-
-  if (spotlight && spotlight.hidden) spotlight.dataset.empty = "yes";
-
-  filters.addEventListener("click", function (event) {
-    if (event.target.closest(".gf-open")) {
-      setFolded(false);
-      setList(true);
-      const first = list.querySelector(".filter-button.is-active") || list.querySelector(".filter-button");
-      if (first) first.focus();
-      return;
-    }
-    if (event.target.closest(".gf-current")) {
-      setList(list.hidden);
-      return;
-    }
-    if (event.target.closest(".gf-clear")) {
-      choose(list.querySelector('.filter-button[data-filter="all"]'));
-      return;
-    }
-    const button = event.target.closest(".filter-button[data-filter]");
-    if (button) choose(button);
-  });
-
-  filters.addEventListener("keydown", function (event) {
-    if (!list || list.hidden) return;
-    if (event.key === "Escape") {
-      event.preventDefault();
-      closeList(true);
-      return;
-    }
-    if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
-    const options = Array.from(list.querySelectorAll(".filter-button"));
-    const at = options.indexOf(document.activeElement);
-    const next = event.key === "ArrowDown" ? Math.min(at + 1, options.length - 1) : Math.max(at - 1, 0);
-    event.preventDefault();
-    options[next].focus();
-  });
-
-  document.addEventListener("click", function (event) {
-    if (!event.target.closest(".gallery-filters")) closeList(false);
-  });
-  filters.addEventListener("focusout", function (event) {
-    if (event.relatedTarget && !filters.contains(event.relatedTarget)) closeList(false);
   });
 
   if (moreButton) {

@@ -5,7 +5,7 @@
   },
   "story": {
     "heading": "Style with substance.",
-    "text": "The Stables of Melbourne was founded by author and consultant Lucia Zelesco. Lucia believes in blending style with substance, and created The Stables as a space where photographers, brands and creatives can bring their ideas to life.\n\nThe Stables is more than a creative studio. It's a movement. Born from a passion for inclusion, empowerment and expression, we welcome all nationalities, genders and diversities.",
+    "text": "Founded by entrepreneur and creative director Lucia Zelesco, The Stables of Melbourne was born from a passion for creativity, individuality, empowerment and meaningful human connection. Inspired by old-world glamour, equestrian elegance, fashion and artistic expression, The Stables brings together people from all walks of life to create, connect and celebrate their uniqueness.\n\nWe believe everyone deserves to feel seen, heard and valued. It is more than a photography studio. It is a sanctuary for stories to be seen and heard.",
     "photo": "/images/uploads/whatsapp-image-2026-08-21-at-10-07-57.jpeg",
     "photo_description": "The founder, Lucia Rankin, holding a basket of flowers"
   },
@@ -18,23 +18,32 @@
     "full_link_label": "Watch the full episode on ABC iview"
   },
   "quote": {
-    "text": "Shine bright always. The world needs your light.",
-    "credit": "Lucia Zelesco, Founder"
+    "heading": "A message from our founder",
+    "text": "Empowering one and all. The black sheep, the misfits, the golden children, the high achievers, the marginalised and the oppressed. We see you, we hear you and you matter! All nationalities, genders and diversities are welcome here. Find your voice, share your story and be you!",
+    "tagline": "Be Brave. Be Fearless. Be You.",
+    "signature": "Shine bright always, Lucia x"
   },
   "mission": {
-    "statement": "To give every person a place to be heard, to shine, and to connect.",
+    "why": "To empower people through creativity, connection and self-expression, celebrate diversity and amplify voices.",
+    "vision": "To become one of Melbourne's most distinctive creative destinations, inspiring confidence, courage, belonging and artistic freedom.",
+    "statement": "To provide a welcoming and empowering environment where individuals and creative businesses can express themselves, share their stories and bring extraordinary ideas to life through photography, art, fashion and meaningful experiences.",
     "values": [
-      "Courage",
+      "Empowerment",
+      "Individuality",
+      "Inclusion",
       "Creativity",
-      "Belonging",
-      "Respect"
+      "Courage",
+      "Community",
+      "Kindness",
+      "Purpose"
     ]
   },
   "property": {
-    "heading": "A house with history.",
-    "text": "[The property's history: when the house and stables were built, who lived there, and how they became a studio.]\n\nToday the property offers three distinct spaces to hire: the House, the Stables and the Garden.",
+    "heading": "A creative destination with character",
+    "text": "Nestled in leafy Deepdene, The Stables combines rustic charm, vintage glamour and artistic individuality. Through our three core offerings — Creative Shoots, Events & Experiences, and Studio Hire & Co-Working — we bring together creative minds, entrepreneurs, artists and individuals who dare to be different.",
     "photo": "/images/uploads/whatsapp-image-2026-10-07-at-23-12-37.jpeg",
-    "photo_description": "Girl lounging on couch"
+    "photo_description": "Girl lounging on couch",
+    "tagline": "A place to create. A place to connect. A place to be you."
   },
   "closing": {
     "heading": "Let's connect.",

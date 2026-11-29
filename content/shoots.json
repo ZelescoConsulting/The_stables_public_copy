@@ -1,0 +1,20 @@
+{
+  "photos": [
+    {
+      "photo": "/images/uploads/placeholders/pexels-12562547.jpg",
+      "photo_description": "black and white portrait"
+    },
+    {
+      "photo": "/images/uploads/placeholders/pexels-17291685.jpg",
+      "photo_description": "fashion portrait"
+    },
+    {
+      "photo": "/images/uploads/placeholders/pexels-31219319.jpg",
+      "photo_description": "portrait in red"
+    },
+    {
+      "photo": "/images/uploads/placeholders/pexels-13022170.jpg",
+      "photo_description": "editorial beauty portrait"
+    }
+  ]
+}

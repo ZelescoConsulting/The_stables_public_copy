@@ -1,21 +1,19 @@
 const CAL_LINKS = {
   tour:    "https://cal.com/meet-tha-founder/chat-with-lucia",
-  house:   "https://cal.com/house-stables-of-melbourne/hire-the-house",
-  stables: "https://cal.com/stables-melbs/hire-the-stables",
-  garden:  "https://cal.com/garden-stablesofmelbs/hire-the-garden"
+  studio:  "https://cal.com/house-stables-of-melbourne/hire-the-house"
 };
 
 const BOOKING_STYLE = "own";
 
-const CALENDLY_COLOURS = "background_color=2a292b&text_color=e2d8ca&primary_color=c9a26b";
+const CALENDLY_COLOURS = "background_color=1C1C1C&text_color=F5F0E1&primary_color=D6B264";
 
 const CAL_COLOURS = {
-  "cal-brand": "#c9a26b",
-  "cal-brand-emphasis": "#b48d55",
-  "cal-brand-text": "#2a292b",
-  "cal-text": "#e2d8ca",
-  "cal-bg": "#2a292b",
-  "cal-bg-booker": "#2a292b"
+  "cal-brand": "#D6B264",
+  "cal-brand-emphasis": "#C29A4E",
+  "cal-brand-text": "#1C1C1C",
+  "cal-text": "#F5F0E1",
+  "cal-bg": "#1C1C1C",
+  "cal-bg-booker": "#1C1C1C"
 };
 
 const STUDIO = {
@@ -29,7 +27,6 @@ const STUDIO = {
 
 const VIEWS = {
   tour:    { title: "Come and <em>see</em> us.", line: "place" },
-  space:   { title: "Find your <em>setting</em>.", line: "place" },
   message: { title: "Say <em>hello</em>.", line: "reply" }
 };
 
@@ -55,6 +52,8 @@ function infoLine(kind) {
 }
 
 function showView(name, animate) {
+
+  if (!titleBox || !infoBox) { startCalendars(); return; }
   if (!VIEWS[name]) name = "tour";
   currentView = name;
 
@@ -194,9 +193,8 @@ function openFromHash() {
   const hash = location.hash.replace("#", "");
 
   if (hash.indexOf("space") === 0) {
-    showView("space", true);
-    const space = hash.split("-")[1];
-    if (space) chooseSpace(space);
+
+    if (titleBox) location.replace("spaces#book");
   } else if (hash === "enquire" || hash === "message") {
     showView("message", true);
     fillFromEvent();
@@ -211,6 +209,18 @@ function openFromHash() {
 const TOPIC_STARTERS = {
   events:    { topic: "Events and workshops", subject: "Events enquiry",
                message: "I have a question about your events." },
+  shoot:     { topic: "A creative shoot",     subject: "Creative shoot booking",
+               message: "I'd like to book a creative shoot." },
+  "shoot-quote": { topic: "A creative shoot", subject: "Creative shoot quote",
+               message: "I'd like a quote for a creative shoot." },
+  partner:   { topic: "Collaborating with us", subject: "Partnering with The Stables",
+               message: "I'd like to talk about partnering with The Stables." },
+  involved:  { topic: "Collaborating with us", subject: "Getting involved",
+               message: "I'd like to get involved with The Stables community." },
+  collaborate: { topic: "Collaborating with us", subject: "Collaboration",
+               message: "I'd like to collaborate with The Stables." },
+  hire:      { topic: "Hiring the studio",    subject: "Studio hire quote",
+               message: "I'd like a quote for hiring the studio." },
   hosting:   { topic: "Events and workshops", subject: "Hosting an event",
                message: "I'd like to host an event at The Stables." },
   story:     { topic: "Sharing my story",     subject: "Sharing my story",
@@ -249,26 +259,6 @@ function fillFromEvent() {
 }
 
 window.addEventListener("hashchange", openFromHash);
-
-const spaceButtons = document.querySelectorAll(".space-choice");
-const spaceBookings = document.querySelectorAll(".space-booking");
-
-function chooseSpace(name) {
-  spaceButtons.forEach(function (button) {
-    button.setAttribute("aria-pressed", button.dataset.space === name ? "true" : "false");
-  });
-  spaceBookings.forEach(function (box) {
-    box.hidden = box.dataset.space !== name;
-  });
-  startCalendars();
-}
-
-spaceButtons.forEach(function (button) {
-  button.addEventListener("click", function () {
-    chooseSpace(button.dataset.space);
-    history.replaceState(null, "", "#space-" + button.dataset.space);
-  });
-});
 
 const enquiryForm = document.getElementById("enquiry-form");
 const enquiryDone = document.getElementById("enquiry-done");

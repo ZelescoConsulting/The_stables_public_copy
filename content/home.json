@@ -19,5 +19,19 @@
       "photo_description": "stained glass windows"
     }
   ],
-  "closing_photo": "/images/uploads/placeholders/pexels-4913327.jpg"
+  "closing_photo": "/images/uploads/placeholders/pexels-4913327.jpg",
+  "offerings": [
+    {
+      "photo": "/images/uploads/placeholders/pexels-30878185.jpg",
+      "photo_description": "portrait in a dark suit"
+    },
+    {
+      "photo": "/images/uploads/placeholders/pexels-4992827.jpg",
+      "photo_description": "candlelit dinner table"
+    },
+    {
+      "photo": "/images/uploads/placeholders/pexels-15935628.jpg",
+      "photo_description": "photographer at work in a studio"
+    }
+  ]
 }

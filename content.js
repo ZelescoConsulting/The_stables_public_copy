@@ -37,7 +37,7 @@ function imgTag(src, width, alt, extra) {
     (extra || "") + ">";
 }
 
-const MISSING_COLOURS = { background: "#e8d3cc", ring: "#c9a26b", crest: "#a8834f" };
+const MISSING_COLOURS = { background: "#ECE4D2", ring: "#D6B264", crest: "#A37046" };
 let missingTile = null;
 
 function missingPhotoTile() {
@@ -381,12 +381,6 @@ function fillAbout(about) {
     }
   }
 
-  const quote = about.quote || {};
-  const q = document.querySelector("[data-about-quote]");
-  if (q && quote.text) q.innerHTML = "&ldquo;" + richText(quote.text) + "&rdquo;";
-  const c = document.querySelector("[data-about-quote-credit]");
-  if (c && quote.credit) c.innerHTML = "&mdash; " + esc(quote.credit);
-
   const values = (about.mission && about.mission.values) || [];
   const list = document.querySelector("[data-about-values]");
   if (list && values.length) {
@@ -444,14 +438,14 @@ function fillHomeEvents(events) {
   }).join("");
 }
 
-function fillHomeSpaces(spaces) {
-  if (!spaces) return;
-  ["house", "stables", "garden"].forEach(function (key) {
-    const panel = document.querySelector('.space-panel[href="spaces#' + key + '"]');
-    const s = spaces[key];
-    if (!panel || !s) return;
-    if (s.photo) panel.querySelector("img").outerHTML = imgTag(s.photo, 1200, s.photo_description);
-    if (s.tagline) panel.querySelector(".eyebrow").textContent = s.tagline;
+function fillHomeSpaces(home) {
+  if (!home || !Array.isArray(home.offerings)) return;
+
+  const panels = document.querySelectorAll(".home-spaces .space-panel");
+  home.offerings.forEach(function (o, i) {
+    const panel = panels[i];
+    if (!panel || !o) return;
+    if (o.photo) panel.querySelector("img").outerHTML = imgTag(o.photo, 1200, o.photo_description);
   });
 }
 
@@ -682,6 +676,9 @@ function fillAlbums(albums) {
   }
 }
 
+const GALLERY_ORDER = ["Fashion", "Editorial", "Portraits", "Boudoir", "Personal Branding",
+  "Equestrian", "Pets", "Product", "Events", "Art"];
+
 function categorySlug(name) {
   return String(name).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "other";
 }
@@ -745,35 +742,22 @@ function fillGallery(projects) {
 
   const filters = document.querySelector(".gallery-filters");
   if (filters) {
-    const counts = {};
+    const used = {};
     list.forEach(function (p) {
-      categoriesOf(p).forEach(function (name) { counts[name] = (counts[name] || 0) + 1; });
+      categoriesOf(p).forEach(function (name) { used[name] = true; });
     });
-    const names = Object.keys(counts).sort(function (a, b) { return a.localeCompare(b); });
-    const option = function (name, slug, count, active) {
-      return '<li><button class="filter-button' + (active ? " is-active" : "") + '" type="button" data-filter="' + esc(slug) + '"' +
-        ' aria-pressed="' + (active ? "true" : "false") + '">' +
-        '<span class="filter-name">' + esc(name) + "</span>" +
-        ' <span class="filter-count">' + count + "</span></button></li>";
+    const names = Object.keys(used).sort(function (a, b) {
+      const ia = GALLERY_ORDER.indexOf(a), ib = GALLERY_ORDER.indexOf(b);
+      if (ia !== -1 || ib !== -1) return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+      return a.localeCompare(b);
+    });
+    const button = function (name, slug, active) {
+      return '<button class="filter-button' + (active ? " is-active" : "") + '" type="button" data-filter="' + esc(slug) + '"' +
+        ' aria-pressed="' + (active ? "true" : "false") + '">' + esc(name) + "</button>";
     };
     filters.hidden = names.length === 0;
-    filters.innerHTML =
-      '<button class="gf-open" type="button" aria-expanded="false" aria-controls="gf-list">' +
-        '<span class="gf-icon" aria-hidden="true"><i></i><i></i><i></i></span>Filter' +
-      "</button>" +
-      '<div class="gf-drop" hidden>' +
-        '<span class="gf-label" id="gf-label">Show</span>' +
-        '<button class="gf-current" type="button" aria-expanded="false" aria-controls="gf-list" aria-describedby="gf-label">' +
-          '<span class="gf-current-name">All work</span>' +
-          ' <span class="filter-count gf-current-count">' + list.length + "</span>" +
-          '<span class="gf-arrow" aria-hidden="true">&#9662;</span>' +
-        "</button>" +
-        '<ul class="gf-list" id="gf-list" hidden>' +
-          option("All work", "all", list.length, true) +
-          names.map(function (n) { return option(n, categorySlug(n), counts[n], false); }).join("") +
-        "</ul>" +
-        '<button class="gf-clear" type="button" hidden>Clear <span aria-hidden="true">&times;</span></button>' +
-      "</div>";
+    filters.innerHTML = button("All", "all", true) +
+      names.map(function (n) { return button(n, categorySlug(n), false); }).join("");
   }
 
   if (!grid.parentElement.querySelector(".gallery-more")) {
@@ -790,133 +774,93 @@ function fillGallery(projects) {
   }
 }
 
-const MONTH_NAMES = ["January", "February", "March", "April", "May", "June", "July",
-  "August", "September", "October", "November", "December"];
-
-function spotlightMonth(s) {
-  if (!s.month) return "";
-  const d = readDate(s.month);
-  return isNaN(d) ? "" : MONTH_NAMES[d.getMonth()] + " " + d.getFullYear();
+function fillShoots(shoots) {
+  const row = document.querySelector("[data-shoots-photos]");
+  if (!row || !shoots) return;
+  const photos = (shoots.photos || []).filter(function (p) { return p && p.photo; });
+  if (!photos.length) { row.hidden = true; return; }
+  row.innerHTML = photos.map(function (p) { return imgTag(p.photo, 700, p.photo_description); }).join("");
 }
 
-function fillSpotlight(list) {
-  const section = document.querySelector(".potm");
-  if (!section) return;
-  const now = new Date();
-  const thisMonth = now.getFullYear() * 12 + now.getMonth();
-  const monthNumber = function (s) {
-    if (!s.month) return -Infinity;
-    const d = readDate(s.month);
-    return d.getFullYear() * 12 + d.getMonth();
-  };
-  const items = shown(list).filter(function (s) {
-    return s.photographer && s.photo && monthNumber(s) <= thisMonth;
-  }).sort(function (a, b) { return monthNumber(b) - monthNumber(a); });
-
-  section.hidden = items.length === 0;
-  if (!items.length) return;
-
-  function show(index) {
-    const s = items[index];
-    const extras = [].concat(s.photos || []).filter(Boolean).slice(0, 3);
-    const all = [s.photo].concat(extras);
-    const month = spotlightMonth(s);
-    const meta = [s.shoot_type, s.space ? "shot in " + s.space : ""].filter(Boolean).map(esc).join(" &middot; ");
-    const name = esc(s.photographer);
-    const alt = s.photo_description || "Work by " + s.photographer;
-
-    section.querySelector(".potm-feature").innerHTML =
-      '<div class="potm-inner album">' +
-        '<button class="album-open potm-photo" type="button" aria-label="' + esc("See " + s.photographer + "'s photos, full screen") + '">' +
-          imgTag(s.photo, 1400, alt) +
-        "</button>" +
-        '<div class="potm-text">' +
-          '<p class="potm-eyebrow">Photographer of the month</p>' +
-          (month ? '<p class="potm-month">' + esc(month) + "</p>" : "") +
-          '<h2 class="potm-name">' + name + "</h2>" +
-          (meta ? '<p class="potm-meta">' + meta + "</p>" : "") +
-          (s.description ? '<div class="potm-body">' + paragraphs(s.description) + "</div>" : "") +
-          (extras.length
-            ? '<div class="potm-thumbs">' + extras.map(function (src, n) {
-                return '<button class="album-open potm-thumb" type="button" data-start="' + (n + 1) + '"' +
-                  ' aria-label="' + esc("Photo " + (n + 2) + " by " + s.photographer) + '">' +
-                  imgTag(src, 400, "") + "</button>";
-              }).join("") + "</div>"
-            : "") +
-          '<div class="potm-links">' +
-            (s.link ? '<a href="' + esc(s.link) + '" class="button button-light" target="_blank" rel="noopener">View their work</a>' : "") +
-            (items.length > 1
-              ? '<button class="potm-past-toggle" type="button" aria-expanded="false" aria-controls="potm-past">Past photographers of the month</button>'
-              : "") +
+function fillCommunity(albums, stories) {
+  const albumBox = document.querySelector(".community-albums");
+  if (albumBox && albums) {
+    const list = shown(albums).filter(function (a) {
+      return String(a.community || "").toLowerCase() === "yes" &&
+        (a.cover || [].concat(a.photos || []).filter(Boolean).length);
+    }).sort(function (x, y) {
+      return (y.date ? readDate(y.date).getTime() : -Infinity) - (x.date ? readDate(x.date).getTime() : -Infinity);
+    });
+    albumBox.querySelector(".community-album-list").innerHTML = list.map(function (a) {
+      const photos = [].concat(a.photos || []).filter(Boolean);
+      const all = photos.length ? photos : [a.cover];
+      const meta = [albumDate(a), a.space].filter(Boolean).map(esc).join(" &middot; ");
+      return (
+        '<article class="album community-album reveal">' +
+          '<button class="album-open community-album-cover" type="button" aria-label="' + esc("Open the album: " + a.title) + '">' +
+            imgTag(a.cover || photos[0], 1200, a.title) +
+          "</button>" +
+          '<div class="community-album-text">' +
+            (meta ? '<p class="album-when">' + meta + "</p>" : "") +
+            "<h3>" + esc(a.title) + "</h3>" +
+            (a.description ? paragraphs(a.description) : "") +
+            '<button class="album-open button button-light" type="button">View the album</button>' +
           "</div>" +
           '<div class="album-photos" hidden>' +
             all.map(function (src, n) {
-              return '<img data-src="' + esc(photoUrl(src, 1600)) + '" alt="' + esc(s.photographer + ", photo " + (n + 1)) + '">';
+              return '<img data-src="' + esc(photoUrl(src, 1600)) + '" alt="' + esc(a.title + ", photo " + (n + 1)) + '">';
             }).join("") +
           "</div>" +
-        "</div>" +
-      "</div>";
-
-    const past = section.querySelector(".potm-past");
-    past.innerHTML =
-      '<p class="potm-eyebrow">Past photographers of the month</p>' +
-      '<ul class="potm-past-list">' +
-        items.map(function (p, n) {
-          if (n === index) return "";
-          return '<li><button class="potm-past-item" type="button" data-index="' + n + '">' +
-            imgTag(p.photo, 300, "") +
-            '<span class="potm-past-name">' + esc(p.photographer) + "</span>" +
-            '<span class="potm-past-month">' + esc(spotlightMonth(p)) + "</span>" +
-          "</button></li>";
-        }).join("") +
-      "</ul>";
+        "</article>"
+      );
+    }).join("");
+    albumBox.hidden = list.length === 0;
   }
 
-  show(0);
-
-  section.addEventListener("click", function (event) {
-    const toggle = event.target.closest(".potm-past-toggle");
-    const past = section.querySelector(".potm-past");
-    if (toggle) {
-      const open = past.hidden;
-      past.hidden = !open;
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
-      return;
-    }
-    const pick = event.target.closest(".potm-past-item");
-    if (pick) {
-      show(Number(pick.dataset.index));
-      past.hidden = true;
-      section.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-  });
+  const voices = document.querySelector(".community-voices");
+  if (voices && stories) {
+    const list = shown(stories.community_stories);
+    voices.querySelector(".story-grid").innerHTML = list.map(function (st, i) {
+      return (
+        '<article class="story-card reveal"' + delay(i) + ">" +
+          (st.photo ? '<div class="story-card-media">' + imgTag(st.photo, 800, st.title) + "</div>" : "") +
+          '<p class="eyebrow eyebrow-dark">' + esc(st.name || "Anonymous") + "</p>" +
+          "<h3>" + esc(st.title) + "</h3>" +
+          '<div class="story-card-text">' + paragraphs(st.story) + "</div>" +
+        "</article>"
+      );
+    }).join("");
+    voices.hidden = list.length === 0;
+  }
 }
 
-function fillSpaces(spaces) {
-  if (!spaces) return;
-  ["house", "stables", "garden"].forEach(function (key) {
-    const section = document.getElementById(key);
-    const s = spaces[key];
-    if (!section || !s || !section.classList.contains("space-screen")) return;
+function fillStudio(studio) {
+  const page = document.querySelector(".studio-hire");
+  if (!page || !studio) return;
 
-    if (s.photo) {
-      const img = section.querySelector(".space-screen-image");
-      img.outerHTML = imgTag(s.photo, 1920, s.photo_description, ' class="space-screen-image"');
-    }
-    if (s.description) section.querySelector(".space-overview p").textContent = s.description;
-    if (s.hourly) {
-      section.querySelector(".from-price").innerHTML = "From " + esc(s.hourly) + " <span>per hour</span>";
-    }
-    const prices = section.querySelectorAll(".rate-price");
-    [s.hourly, s.half_day, s.full_day].forEach(function (price, n) {
-      if (price && prices[n]) prices[n].textContent = price;
-    });
-    const note = section.querySelector(".rate-note");
-    if (note) {
-      note.textContent = s.note || "";
-      note.hidden = !s.note;
-    }
+  if (studio.photo) {
+    const img = page.querySelector(".space-screen-image");
+    if (img) img.outerHTML = imgTag(studio.photo, 1920, studio.photo_description, ' class="space-screen-image"');
+  }
+
+  page.querySelectorAll("[data-studio]").forEach(function (el) {
+    const value = studio[el.dataset.studio];
+    if (value) el.innerHTML = richText(value);
   });
+
+  const grid = page.querySelector("[data-studio-rates]");
+  const rates = (studio.rates || []).filter(function (r) { return r && r.name && r.price; });
+  if (grid && String(studio.show_rates || "").toLowerCase() === "yes" && rates.length) {
+    grid.innerHTML = '<h2>Hire rates</h2><p class="rate-currency">AUD</p><ul class="rate-cards">' +
+      rates.map(function (r) {
+        return "<li>" +
+          '<span class="rate-card-name">' + esc(r.name) + "</span>" +
+          (r.length ? '<span class="rate-card-length">' + esc(r.length) + "</span>" : "") +
+          '<span class="rate-card-price">' + esc(r.price) + "</span>" +
+        "</li>";
+      }).join("") + "</ul>";
+    grid.hidden = false;
+  }
 }
 
 function fillFaq(faq) {
@@ -1009,11 +953,11 @@ function fillStories(stories) {
     about: !!document.querySelector("[data-about-part]"),
     home: !!document.querySelector(".hero"),
     events: !!document.querySelector(".next-event, .event-list"),
-    albums: !!document.querySelector(".album-grid"),
+    albums: !!document.querySelector(".album-grid, .community-albums"),
+    shoots: !!document.querySelector("[data-shoots-photos]"),
     gallery: !!document.querySelector(".project-grid"),
-    spotlight: !!document.querySelector(".potm"),
-    spaces: !!document.querySelector(".space-panel, .space-screen"),
-    stories: !!document.querySelector(".highlights"),
+    spaces: !!document.querySelector(".studio-hire"),
+    stories: !!document.querySelector(".highlights, .community-voices"),
     faq: !!document.querySelector(".faq")
   };
 
@@ -1028,14 +972,15 @@ function fillStories(stories) {
       function () { fillAbout(data.about); },
       function () { fillHomePhotos(data.home); },
       function () { fillHomeEvents(data.events); },
-      function () { fillHomeSpaces(data.spaces); },
+      function () { fillHomeSpaces(data.home); },
       function () { fillEventList(data.events); },
       function () { fillAlbums(data.albums); },
       function () { fillGallery(data.gallery); },
-      function () { fillSpotlight(data.spotlight); },
-      function () { fillSpaces(data.spaces); },
+      function () { fillStudio(data.spaces); },
       function () { fillFaq(data.faq); },
-      function () { fillStories(data.stories); }
+      function () { fillStories(data.stories); },
+      function () { fillShoots(data.shoots); },
+      function () { fillCommunity(data.albums, data.stories); }
     ].forEach(function (fill) {
       try { fill(); } catch (error) { console.warn("Content not loaded:", error); }
     });
