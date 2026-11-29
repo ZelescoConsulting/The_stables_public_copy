@@ -2,6 +2,7 @@
   {
     "title": "[Portrait shoot day]",
     "date": "2026-11-28",
+    "end_date": "2026-11-29",
     "time": "[10am–4pm]",
     "where": "The studio",
     "cost": "[$XX]",
@@ -9,11 +10,13 @@
     "description": "[A day of booked portrait sessions with a guest photographer.]",
     "photo": "/images/uploads/placeholders/pexels-3973940.jpg",
     "photo_description": "portrait shoot day",
-    "show": "Yes"
+    "photo_focus": "Centre",
+    "show": "No"
   },
   {
     "title": "[Open studio day]",
     "date": "2026-12-05",
+    "end_date": "2026-11-29",
     "time": "[11am–3pm]",
     "where": "The studio",
     "cost": "Free",
@@ -21,7 +24,8 @@
     "description": "[Wander through the studio, meet the team and ask about hiring it.]",
     "photo": "/images/uploads/placeholders/pexels-15935628.jpg",
     "photo_description": "open studio day",
-    "show": "Yes"
+    "photo_focus": "Centre",
+    "show": "No"
   },
   {
     "title": "Christmas Pet Photography Special",
@@ -38,6 +42,7 @@
   {
     "title": "[Lighting workshop]",
     "date": "2026-12-12",
+    "end_date": "2026-11-29",
     "time": "[6pm–9pm]",
     "where": "The Stables",
     "cost": "[$XX]",
@@ -45,7 +50,8 @@
     "description": "[A hands-on workshop on working with natural and studio light.]",
     "photo": "/images/uploads/placeholders/pexels-30697991.jpg",
     "photo_description": "lighting workshop",
-    "show": "Yes"
+    "photo_focus": "Centre",
+    "show": "No"
   },
   {
     "title": "[Secret Santa Christmas Special: final name to confirm]",
