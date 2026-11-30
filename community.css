@@ -207,10 +207,9 @@ html[data-menu-tone="light"] {
   background: transparent;
     color: var(--color-gold);
   transition: color 0.35s ease;
-  cursor: pointer;
+  cursor: pointer;}
 .scroll-ring[data-tone="wine"] { color: var(--color-cream); }
 .scroll-ring[data-tone="light"] { color: var(--color-ink); }
-}
 
 .scroll-ring:focus-visible {
   outline: 2px solid currentColor;

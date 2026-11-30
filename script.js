@@ -50,6 +50,9 @@ const prefersLessMotion = window.matchMedia("(prefers-reduced-motion: reduce)").
     if (frame !== null) return;
     frame = window.requestAnimationFrame(update);
   }, { passive: true });
+    motionPreference.addEventListener("change", update);
+  window.addEventListener("pageshow", update);
+  update();
 })();
 
 const header = document.querySelector(".site-header");
