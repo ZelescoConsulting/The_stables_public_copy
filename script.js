@@ -17,6 +17,26 @@ const prefersLessMotion = window.matchMedia("(prefers-reduced-motion: reduce)").
   ring.replaceChildren(letters);
   ring.classList.add("is-ready");
 
+  const link = ring.closest(".scroll-ring");
+  function followTone() {
+    const box = link.getBoundingClientRect();
+    const stack = document.elementsFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+    for (let i = 0; i < stack.length; i++) {
+      let el = stack[i];
+      if (link.contains(el)) continue;
+      while (el && el !== document.documentElement) {
+        const m = getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
+        if (m && (m.length < 4 || Number(m[3]) > 0.5)) {
+          const c = m.slice(0, 3).map(Number);
+          const lum = (0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]) / 255;
+          link.dataset.tone = lum > 0.5 ? "light" : (c[0] > c[1] + 35 ? "wine" : "dark");
+          return;
+        }
+        el = el.parentElement;
+      }
+    }
+  }
+
   const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
   let frame = null;
   function update() {
@@ -24,14 +44,12 @@ const prefersLessMotion = window.matchMedia("(prefers-reduced-motion: reduce)").
     ring.style.transform = motionPreference.matches
       ? "none"
       : "rotate(" + (Math.max(0, window.scrollY) * 0.12) + "deg)";
+    followTone();
   }
   window.addEventListener("scroll", function () {
-    if (motionPreference.matches || frame !== null) return;
+    if (frame !== null) return;
     frame = window.requestAnimationFrame(update);
   }, { passive: true });
-  motionPreference.addEventListener("change", update);
-  window.addEventListener("pageshow", update);
-  update();
 })();
 
 const header = document.querySelector(".site-header");
@@ -165,7 +183,11 @@ if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitBrandNa
 
     const raw = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * MOVE_DISTANCE)));
     const p = raw * raw * (3 - 2 * raw);
-    place(moveName, name.getBoundingClientRect(), toName.getBoundingClientRect(), p);
+        const t = toName.getBoundingClientRect(), pad = getComputedStyle(toName);
+    const pl = parseFloat(pad.paddingLeft), pr = parseFloat(pad.paddingRight);
+    const pt = parseFloat(pad.paddingTop), pb = parseFloat(pad.paddingBottom);
+    const to = { left: t.left + pl, top: t.top + pt, width: t.width - pl - pr, height: t.height - pt - pb };
+    place(moveName, name.getBoundingClientRect(), to, p);
 
     moveName.style.color = "color-mix(in srgb, " + getComputedStyle(toName).color +
       " " + Math.round(p * 100) + "%, " + getComputedStyle(name).color + ")";

@@ -64,6 +64,8 @@
   overflow: hidden;
   text-overflow: ellipsis;
   font-size: 2.35rem;
+  padding: 0.15em 0.2em;
+  margin: -0.15em -0.2em;
 }
 
 .menu-toggle,
@@ -203,8 +205,11 @@ html[data-menu-tone="light"] {
   height: var(--ring-size);
   border-radius: 50%;
   background: transparent;
-  color: #D6B264;
+    color: var(--color-gold);
+  transition: color 0.35s ease;
   cursor: pointer;
+.scroll-ring[data-tone="wine"] { color: var(--color-cream); }
+.scroll-ring[data-tone="light"] { color: var(--color-ink); }
 }
 
 .scroll-ring:focus-visible {
@@ -1281,7 +1286,7 @@ img.is-placeholder-box {
   line-height: 1.4;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--color-crimson);
+  color: var(--color-gold);
 }
 
 .founder-quote .founder-message p {
@@ -1301,7 +1306,11 @@ img.is-placeholder-box {
   font-size: 2.2rem;
   letter-spacing: 0;
   text-transform: none;
-  color: var(--color-crimson);
+  color: var(--color-gold);
+  .founder-quote {
+  background-color: var(--color-crimson);
+  color: var(--color-cream);
+}
 }
 
 .story-tagline {
@@ -3257,6 +3266,27 @@ img.is-placeholder-box {
   color: var(--btn-arrow-hover);
   transform: translateX(-5px);
 }
+.logo-strip {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 2.5rem 4rem;
+  padding: 3rem var(--gutter);
+  background-color: var(--color-ink);
+}
+
+.logo-strip img {
+  height: 44px;
+  width: auto;
+  max-width: 160px;
+  object-fit: contain;
+
+  filter: brightness(0) invert(1);
+  opacity: 0.85;
+}
 
 .js .button.reveal {
   transition: opacity 0.9s ease var(--delay, 0s), transform 0.9s ease var(--delay, 0s),
@@ -3278,4 +3308,13 @@ img.is-placeholder-box {
   .button::before {
     transition: none;
   }
+}
+.hero-tagline {
+  margin: -0.6rem 0 0;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--color-cream-dark);
+  opacity: calc(1 - var(--fade, 0) * 2.5);
 }
