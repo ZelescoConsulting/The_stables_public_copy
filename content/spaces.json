@@ -2,7 +2,7 @@
   "photo": "/images/uploads/558776352-122147768684687631-5965994166443419685-n.jpg",
   "photo_description": "the studio",
   "intro": "A distinctive creative environment for photographers, entrepreneurs, artists, freelancers and businesses seeking somewhere inspiring to work, create and collaborate.",
-  "show_rates": "No",
+  "show_rates": "Yes",
   "rates": [
     {
       "name": "Creative Hour",
