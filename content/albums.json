@@ -1,0 +1,71 @@
+[
+  {
+    "title": "[Candlelit supper club]",
+    "date": "2026-10-17",
+    "end_date": "2026-11-29",
+    "community": "No",
+    "cover": "/images/uploads/placeholders/pexels-4992827.jpg",
+    "photos": [
+      "/images/uploads/placeholders/pexels-4992827.jpg",
+      "/images/uploads/placeholders/pexels-4989546.jpg",
+      "/images/uploads/placeholders/pexels-28059309.jpg",
+      "/images/uploads/placeholders/pexels-3171837.jpg"
+    ],
+    "show": "No"
+  },
+  {
+    "title": "[Portrait masterclass]",
+    "date": "2026-09-12",
+    "end_date": "2026-11-29",
+    "community": "No",
+    "cover": "/images/uploads/placeholders/pexels-3856035.jpg",
+    "photos": [
+      "/images/uploads/placeholders/pexels-3856035.jpg",
+      "/images/uploads/placeholders/pexels-3856020.jpg",
+      "/images/uploads/placeholders/pexels-15935628.jpg",
+      "/images/uploads/placeholders/pexels-30697991.jpg"
+    ],
+    "show": "No"
+  },
+  {
+    "title": "[Exhibition opening night]",
+    "date": "2026-08-22",
+    "end_date": "2026-11-29",
+    "community": "No",
+    "cover": "/images/uploads/placeholders/pexels-2559741.jpg",
+    "photos": [
+      "/images/uploads/placeholders/pexels-2559741.jpg",
+      "/images/uploads/placeholders/pexels-7513474.jpg",
+      "/images/uploads/placeholders/pexels-3171770.jpg",
+      "/images/uploads/placeholders/pexels-6405781.jpg"
+    ],
+    "show": "No"
+  },
+  {
+    "title": "Ciao Bella day",
+    "date": "2026-11-30",
+    "end_date": "2026-11-30",
+    "community": "No",
+    "cover": "/images/uploads/564522646-17886049683380990-8959969089005871925-n.jpg",
+    "cover_focus": "Top",
+    "show": "Yes"
+  },
+  {
+    "title": "Pet shoot day",
+    "date": "2026-11-30",
+    "end_date": "2026-11-30",
+    "community": "No",
+    "cover": "/images/uploads/559190327-122147768642687631-6195176423353769631-n.jpg",
+    "cover_focus": "Centre",
+    "show": "Yes"
+  },
+  {
+    "title": "Victoria's Secret Santa – Christmas Special",
+    "date": "2026-11-30",
+    "end_date": "2026-11-30",
+    "community": "No",
+    "cover": "/images/uploads/womanred.jpeg",
+    "cover_focus": "Centre",
+    "show": "Yes"
+  }
+]

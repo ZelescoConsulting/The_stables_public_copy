@@ -1,0 +1,20 @@
+{
+  "crest": "images/stables-logo.png",
+  "name": "The Stables of Melbourne",
+  "contact_art": "/images/uploads/558776352-122147768684687631-5965994166443419685-n.jpg",
+  "contact_art_style": "Photo",
+  "placeholders": "Hide",
+  "partners": [
+    {
+      "name": "Vogue magazine",
+      "logo": "/images/uploads/voguemagazineidfyy-c0ws0.png",
+      "show": "Yes"
+    },
+    {
+      "name": "Australian Broadcasting Corporation ",
+      "logo": "/images/uploads/australian-broadcasting-corporation-abc-seeklogo.png",
+      "show": "Yes"
+    }
+  ],
+  "contact_art_description": "photographer taking photo of model"
+}

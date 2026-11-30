@@ -1,0 +1,44 @@
+{
+  "opening_photo": "/images/uploads/whatsapp-image-2025-08-23-at-135741-1.jpeg",
+  "play_video": true,
+  "collage": [
+    {
+      "photo": "/images/uploads/whatsapp-image-2026-09-07-at-23-52-21.jpeg",
+      "photo_description": "woman holding balloon",
+      "photo_focus": "Centre"
+    },
+    {
+      "photo": "/images/uploads/561614423-122148633860687631-7479253009647814858-n.jpg",
+      "photo_description": "woman with basket on photo set",
+      "photo_focus": "Centre"
+    },
+    {
+      "photo": "/images/uploads/566323841-122148963920687631-1805881527249290436-n.jpg",
+      "photo_description": "woman in dress with lace pattern posing",
+      "photo_focus": "Centre"
+    },
+    {
+      "photo": "/images/uploads/whatsapp-image-2026-10-09-at-08-08-07.jpeg",
+      "photo_description": "neon red heart in dark room",
+      "photo_focus": "Centre"
+    }
+  ],
+  "offerings": [
+    {
+      "photo": "/images/uploads/558776352-122147768684687631-5965994166443419685-n.jpg",
+      "photo_description": "photo of photographer taking a picture of model holding two picture frames",
+      "photo_focus": "Centre"
+    },
+    {
+      "photo": "/images/uploads/20260405-tr50329-edit.jpg",
+      "photo_description": "Woman posed for official photo",
+      "photo_focus": "Top"
+    },
+    {
+      "photo": "/images/uploads/561614423-122148633860687631-7479253009647814858-n.jpg",
+      "photo_description": "photo of studio with lady in pink holding basket",
+      "photo_focus": "Centre"
+    }
+  ],
+  "closing_photo": "/images/uploads/557737303-122147768600687631-3241228919436943578-n.jpg"
+}
