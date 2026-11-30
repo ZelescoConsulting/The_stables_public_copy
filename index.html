@@ -4,420 +4,97 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Stables of Melbourne | Photography Studio, Events &amp; Studio Hire</title>
+  <title>The Stables of Melbourne</title>
+  <meta name="description" content="The Stables of Melbourne, Deepdene. Our new website is coming soon.">
   <link rel="icon" href="/favicon.ico?v=stables-horse" sizes="16x16 32x32 48x48">
   <link rel="icon" href="/images/icon-192.png?v=stables-horse" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/images/apple-touch-icon.png?v=stables-horse">
-  <meta name="description" content="A boutique photography studio, creative sanctuary and intimate event destination in Deepdene, Melbourne: Creative Shoots, Events &amp; Experiences, and Studio Hire &amp; Co-Working.">
-
-  <link rel="canonical" href="https://www.thestablesofmelbourne.com/">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="The Stables of Melbourne">
-  <meta property="og:locale" content="en_AU">
-  <meta property="og:title" content="The Stables of Melbourne | Photography Studio, Events &amp; Studio Hire">
-  <meta property="og:description" content="A boutique photography studio, creative sanctuary and intimate event destination in Deepdene, Melbourne: Creative Shoots, Events &amp; Experiences, and Studio Hire &amp; Co-Working.">
-  <meta property="og:url" content="https://www.thestablesofmelbourne.com/">
-  <meta property="og:image" content="https://www.thestablesofmelbourne.com/images/share.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-
-  <script type="application/ld+json">{
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "name": "The Stables of Melbourne",
-    "description": "A boutique photography studio, creative sanctuary and intimate event destination in Deepdene, Melbourne: Creative Shoots, Events & Experiences, and Studio Hire & Co-Working.",
-    "url": "https://www.thestablesofmelbourne.com/",
-    "image": "https://www.thestablesofmelbourne.com/images/share.jpg",
-    "image": "https://www.thestablesofmelbourne.com/images/share.jpg",
-    "logo": "https://www.thestablesofmelbourne.com/images/logo-square.png",
-
-    "founder": "Lucia Zelesco",
-    "address": {
-      "@type": "PostalAddress",
-      "addressLocality": "Deepdene",
-      "addressRegion": "VIC",
-      "postalCode": "3103",
-      "addressCountry": "AU"
-    },
-    "openingHoursSpecification": {
-      "@type": "OpeningHoursSpecification",
-      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"],
-      "opens": "10:00",
-      "closes": "21:00"
-    }
-  }
-</script>
-  <script type="application/ld+json">{
-    "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "The Stables of Melbourne",
-    "url": "https://www.thestablesofmelbourne.com/"
-  }
-</script>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Raleway:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Mrs+Saint+Delafield&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital@0;1&family=Raleway:wght@400;500&family=Mrs+Saint+Delafield&display=swap" rel="stylesheet">
+  <style>:root {
+      --cherry: #7B2E40;
+      --cream: #F5F0E1;
+      --gold: #D6B264;
+      --black: #1C1C1C;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 1.5rem;
+      background: var(--black);
+      color: var(--cream);
+      font-family: "Raleway", Arial, sans-serif;
+      text-align: center;
+    }
+    main { max-width: 34rem; }
 
-  <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="community.css">
-
-  <script>document.documentElement.classList.add("js");
-</script>
+    .crest {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 1.6rem;
+      background-color: var(--gold);
+      -webkit-mask: url("/images/stables-logo.png") center / contain no-repeat;
+      mask: url("/images/stables-logo.png") center / contain no-repeat;
+    }
+    h1 {
+      font-family: "Mrs Saint Delafield", cursive;
+      font-weight: 400;
+      font-size: clamp(3rem, 10vw, 4.6rem);
+      line-height: 1.1;
+      color: var(--gold);
+    }
+    .line {
+      width: 60px;
+      height: 1px;
+      margin: 1.8rem auto;
+      background: rgba(214, 178, 100, 0.6);
+    }
+    .tagline {
+      font-family: "Playfair Display", Georgia, serif;
+      font-style: italic;
+      font-size: clamp(1.3rem, 4vw, 1.7rem);
+    }
+    .soon {
+      margin-top: 1.2rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: rgba(245, 240, 225, 0.75);
+    }
+    .follow {
+      display: inline-block;
+      margin-top: 2.4rem;
+      padding-bottom: 0.35rem;
+      border-bottom: 1px solid currentColor;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-decoration: none;
+    }
+    .follow:hover, .follow:focus-visible { color: var(--cream); }
+    .place {
+      margin-top: 3rem;
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
+      color: rgba(245, 240, 225, 0.55);
+    }
+</style>
 </head>
-
-<body class="home">
-
-  <div class="page-shell">
-
-  <header class="site-header">
-
-    <a href="/" class="brand" aria-label="The Stables of Melbourne, home">
-      <span class="brand-seal" aria-hidden="true"><span class="brand-crest"></span></span>
-      <span class="brand-name">The Stables of Melbourne</span>
-    </a>
-
-    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu">
-      <span class="menu-toggle-label">Menu</span>
-      <span class="menu-toggle-lines" aria-hidden="true"><span></span><span></span></span>
-    </button>
-  </header>
-
+<body>
   <main>
-
-    <section class="hero">
-      <video
-        class="hero-image"
-        data-mobile-src="videos/hero-mobile.mp4"
-        autoplay
-        muted
-        loop
-        playsinline
-        poster="https://images.pexels.com/photos/6567356/pexels-photo-6567356.jpeg?auto=compress&cs=tinysrgb&w=1920">
-        <source src="videos/hero.mp4" type="video/mp4">
-      </video>
-
-      <div class="hero-title">
-        <h1 class="hero-name brand-name">The Stables of Melbourne</h1>
-        <span class="hero-line" aria-hidden="true"></span>
-                <p class="hero-tagline">Empowered, elegant, bold</p>
-      </div>
-
-      <a href="#intro" class="scroll-cue" aria-label="Scroll down">
-        <span></span>
-      </a>
-    </section>
-
-    <section class="logo-strip" aria-label="As featured in">
-      <img src="/images/uploads/logos/logo-1.png" alt="[Logo name]">
-      <img src="/images/uploads/logos/logo-2.png" alt="[Logo name]">
-      <img src="/images/uploads/logos/logo-3.png" alt="[Logo name]">
-    </section>
-
-    <section id="intro" class="intro stack">
-      <div class="intro-text reveal">
-        <p class="eyebrow">We see you. We hear you. You matter.</p>
-        <h2>Find your voice. Share your story. Be you.</h2>
-        <p>
-          A boutique photography studio, creative sanctuary and intimate event
-          destination in Deepdene, Melbourne. Where glamour meets individuality,
-          creativity meets purpose and extraordinary stories come to life.
-        </p>
-        <p>
-          All nationalities, genders, identities, abilities and diversities are
-          welcome here. Come as you are. Create something extraordinary.
-        </p>
-                <div class="intro-links">
-          <a href="about" class="text-link">Our story &rarr;</a>
-        </div>
-
-        <a href="about#in-the-media" class="press-mention">
-          <span class="press-label">As seen on</span>
-          <span class="press-show">ABC &middot; <em>Shaun Micallef's Going For Broke</em></span>
-        </a>
-      </div>
-
-      <div class="collage-photos">
-        <div class="collage-column">
-          <img class="collage-tall scroll-fade" src="https://images.pexels.com/photos/40225562/pexels-photo-40225562.jpeg?auto=compress&cs=tinysrgb&w=1000" alt="Placeholder: portrait against red velvet">
-          <img class="collage-wide scroll-fade" src="https://images.pexels.com/photos/3736897/pexels-photo-3736897.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Placeholder: vintage shop display">
-        </div>
-        <div class="collage-column">
-          <img class="collage-wide scroll-fade" src="https://images.pexels.com/photos/7443791/pexels-photo-7443791.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Placeholder: arched windows in a heritage building">
-          <img class="collage-tall scroll-fade" src="https://images.pexels.com/photos/16550795/pexels-photo-16550795.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Placeholder: stained glass windows">
-        </div>
-      </div>
-    </section>
-
-    <div class="fade-gap" style="--from: var(--color-ink); --to: var(--color-cream)" aria-hidden="true"></div>
-
-    <section class="home-spaces stack">
-      <div class="section-head reveal">
-        <div>
-          <p class="eyebrow eyebrow-dark">More than a studio</p>
-          <h2>Creative Shoots. Events &amp; Experiences. Studio Hire &amp; Co-Working.</h2>
-          <p class="section-intro">Discover photography experiences, boutique events and an inspiring environment to work, create and collaborate.</p>
-        </div>
-        <a href="connect#tour" class="text-link">Book a tour &rarr;</a>
-      </div>
-
-      <div class="space-panels">
-        <a href="creative-shoots" class="space-panel scroll-fade">
-          <img src="/images/uploads/placeholders/pexels-30878185.jpg" alt="Placeholder: portrait in a dark suit">
-          <span class="space-panel-number">01</span>
-          <div class="space-panel-text">
-            <div>
-              <p class="eyebrow">Find your voice. Strike your pose.</p>
-              <h3>Creative Shoots</h3>
-            </div>
-            <span class="arrow-circle" aria-hidden="true">&rarr;</span>
-          </div>
-        </a>
-
-        <a href="events" class="space-panel scroll-fade">
-          <img src="/images/uploads/placeholders/pexels-4992827.jpg" alt="Placeholder: candlelit dinner table">
-          <span class="space-panel-number">02</span>
-          <div class="space-panel-text">
-            <div>
-              <p class="eyebrow">Extraordinary people. Unforgettable moments.</p>
-              <h3>Events &amp; Experiences</h3>
-            </div>
-            <span class="arrow-circle" aria-hidden="true">&rarr;</span>
-          </div>
-        </a>
-
-        <a href="spaces" class="space-panel scroll-fade">
-          <img src="/images/uploads/placeholders/pexels-15935628.jpg" alt="Placeholder: photographer at work in a studio">
-          <span class="space-panel-number">03</span>
-          <div class="space-panel-text">
-            <div>
-              <p class="eyebrow">An inspiring space to bring your ideas to life.</p>
-              <h3>Studio Hire &amp; Co-Working</h3>
-            </div>
-            <span class="arrow-circle" aria-hidden="true">&rarr;</span>
-          </div>
-        </a>
-      </div>
-    </section>
-
-    <div class="fade-gap" style="--from: var(--color-cream); --to: var(--color-cream-dark)" aria-hidden="true"></div>
-
-    <section class="next-event stack">
-      <div class="section-head reveal">
-        <div>
-          <p class="eyebrow eyebrow-dark">Events &amp; Experiences</p>
-          <h2>Next at The Stables.</h2>
-        </div>
-
-        <div class="event-switcher">
-          <button class="event-switch event-prev" type="button" aria-label="Previous event">&larr;</button>
-          <span class="event-counter">1 / 6</span>
-          <button class="event-switch event-next" type="button" aria-label="Next event">&rarr;</button>
-        </div>
-      </div>
-
-      <div class="scroll-fade" aria-live="polite">
-
-      <article class="featured-event is-current" data-date="2026-11-28">
-        <img src="https://images.pexels.com/photos/3973940/pexels-photo-3973940.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Placeholder: portrait shoot day">
-        <div>
-          <span class="featured-date">2026-11-28</span>
-          <h3>[Portrait shoot day]</h3>
-          <p>[A day of booked portrait sessions with a guest photographer.]</p>
-          <p>[10am&ndash;4pm] &middot; The studio &middot; [$XX]</p>
-          <div class="featured-actions">
-            <a href="connect?event=Portrait%20shoot%20day#enquire" class="button button-dark button-main">Register interest</a>
-            <a href="events#portrait-day" class="text-link">Event details &rarr;</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="featured-event" data-date="2026-12-05">
-        <img src="https://images.pexels.com/photos/15935628/pexels-photo-15935628.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Placeholder: open studio day">
-        <div>
-          <span class="featured-date">2026-12-05</span>
-          <h3>[Open studio day]</h3>
-          <p>[Wander through the studio, meet the team and ask about hiring it.]</p>
-          <p>[11am&ndash;3pm] &middot; All spaces &middot; Free</p>
-          <div class="featured-actions">
-            <a href="connect?event=Open%20studio%20day#enquire" class="button button-dark button-main">Register interest</a>
-            <a href="events#open-studio" class="text-link">Event details &rarr;</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="featured-event" data-date="2026-12-12">
-        <img src="https://images.pexels.com/photos/30697991/pexels-photo-30697991.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Placeholder: lighting workshop">
-        <div>
-          <span class="featured-date">2026-12-12</span>
-          <h3>[Lighting workshop]</h3>
-          <p>[A hands-on workshop on working with natural and studio light.]</p>
-          <p>[6pm&ndash;9pm] &middot; The Stables &middot; [$XX]</p>
-          <div class="featured-actions">
-            <a href="connect?event=Lighting%20workshop#enquire" class="button button-dark button-main">Register interest</a>
-            <a href="events#lighting-workshop" class="text-link">Event details &rarr;</a>
-          </div>
-        </div>
-      </article>
-
-        <p class="no-events">
-          No events are scheduled right now.
-          <a href="events" class="text-link">See past events &rarr;</a>
-        </p>
-      </div>
-    </section>
-
-    <div class="fade-gap" style="--from: var(--color-cream-dark); --to: var(--color-crimson)" aria-hidden="true"></div>
-
-    <section class="brave stack fade-to-ink">
-      <p class="eyebrow reveal">Share your voice</p>
-      <h2 class="reveal">Be Brave. Be Fearless. Be You.</h2>
-      <p class="reveal">Your voice matters. Your story matters. You matter.</p>
-      <a href="stories#share" class="button button-light reveal">Share your story</a>
-    </section>
-
-    <section id="contact" class="closing">
-      <img class="closing-bg" src="https://images.pexels.com/photos/4913327/pexels-photo-4913327.jpeg?auto=compress&cs=tinysrgb&w=1920" alt="">
-
-      <div class="closing-inner">
-        <div class="closing-statement scroll-fade">
-          <p class="eyebrow">Deepdene, Melbourne</p>
-          <h2>A place to create. A place to connect. A place to be you.</h2>
-          <a href="connect#tour" class="button button-cream button-main">Book a tour</a>
-        </div>
-
-        <div class="signup">
-          <div class="signup-text">
-            <h3>Join our creative community.</h3>
-            <p>Be the first to hear about open studio days, events and availability.</p>
-          </div>
-
-           <form class="signup-form" id="stables-signup"
-                action="https://app.kit.com/forms/10217727/subscriptions"
-                method="post" target="_blank">
-            <label class="signup-field">
-              <span class="eyebrow">Email address</span>
-              <input type="email" name="email_address" placeholder="you@example.com" required>
-            </label>
-            <button type="submit" class="signup-submit" aria-label="Subscribe">&rarr;</button>
-          </form>
-          <label class="signup-consent">
-            <input type="checkbox" form="stables-signup" required>
-            <span>Yes, I'd like to receive emails from The Stables of Melbourne.</span>
-          </label>
-          <p class="signup-privacy">
-            Unsubscribe anytime, using the link in any email.
-            Read our <a href="privacy">Privacy Policy</a>.
-          </p>
-
-        </div>
-      </div>
-    </section>
-
+    <div class="crest" role="img" aria-label="The Stables of Melbourne crest"></div>
+    <h1>The Stables of Melbourne</h1>
+    <div class="line" aria-hidden="true"></div>
+    <p class="tagline">Be Brave. Be Fearless. Be You.</p>
+    <p class="soon">Our new website is coming soon</p>
+    <a class="follow" href="https://www.instagram.com/the_stables_of_melbourne/" target="_blank" rel="noopener">Follow us on Instagram &rarr;</a>
+    <p class="place">Deepdene, Melbourne</p>
   </main>
-
-  <footer class="site-footer">
-    <div class="footer-top">
-      <p class="footer-name">The Stables of Melbourne</p>
-
-      <div class="footer-column">
-        <h4>Visit</h4>
-        <p>Deepdene VIC 3103</p>
-        <p>Open daily, 10am&ndash;9pm</p>
-        <p>Closed public holidays</p>
-      </div>
-
-      <div class="footer-column">
-        <h4>Contact</h4>
-
-        <p><a href="connect#enquire">Send us a message</a></p>
-        <p><a href="https://www.instagram.com/the_stables_of_melbourne/" target="_blank" rel="noopener">Instagram</a></p>
-        <p><a href="https://www.youtube.com/@YOUR_CHANNEL" target="_blank" rel="noopener">YouTube</a></p>
-        <p><a href="https://www.facebook.com/YOUR_PAGE" target="_blank" rel="noopener">Facebook</a></p>
-      </div>
-
-      <div class="footer-column">
-        <h4>Explore</h4>
-        <ul>
-          <li><a href="about">About</a></li>
-          <li><a href="creative-shoots">Creative Shoots</a></li>
-          <li><a href="events">Events &amp; Experiences</a></li>
-          <li><a href="spaces">Studio Hire &amp; Co-Working</a></li>
-          <li><a href="gallery">Gallery</a></li>
-          <li><a href="stories">Share Your Voice</a></li>
-          <li><a href="community">Community &amp; Giving Back</a></li>
-          <li><a href="connect">Book &amp; Connect</a></li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="footer-welcome">
-      <div>
-        <p class="footer-welcome-line">All nationalities, genders, identities and diversities are welcome here.</p>
-        <p class="footer-tagline">Be Brave. Be Fearless. Be You.</p>
-      </div>
-      <p class="footer-acknowledgement">
-        The Stables of Melbourne stands on the lands of the Wurundjeri Woi-wurrung people
-        of the Kulin Nation. We acknowledge them as the Traditional Owners, recognise their
-        ongoing connection to land, waters and culture, and pay our respects to Elders past
-        and present.
-      </p>
-    </div>
-
-    <div class="footer-bottom">
-      <p>&copy; 2026 The Stables of Melbourne</p>
-      <p><a href="privacy">Privacy Policy</a> &nbsp;&middot;&nbsp; <a href="terms">Terms &amp; Conditions</a></p>
-    </div>
-  </footer>
-  </div>
-
-  <aside class="site-menu" id="site-menu" aria-label="Site menu" inert>
-    <div class="site-menu-top">
-      <p class="site-menu-label">Menu</p>
-      <button class="menu-close" type="button" aria-label="Close menu">Close <span aria-hidden="true">&times;</span></button>
-    </div>
-
-    <nav class="site-menu-nav" aria-label="Main">
-      <ol>
-        <li><a href="/" aria-current="page"><span class="menu-num">01</span>Home</a></li>
-        <li><a href="about"><span class="menu-num">02</span>About</a></li>
-        <li><a href="creative-shoots"><span class="menu-num">03</span>Creative Shoots</a></li>
-        <li><a href="events"><span class="menu-num">04</span>Events &amp; Experiences</a></li>
-        <li><a href="spaces"><span class="menu-num">05</span>Studio Hire &amp; Co-Working</a></li>
-        <li><a href="gallery"><span class="menu-num">06</span>Gallery</a></li>
-        <li><a href="stories"><span class="menu-num">07</span>Share Your Voice</a></li>
-
-        <li class="menu-touch">
-          <button class="menu-touch-toggle" type="button" aria-expanded="false" aria-controls="menu-touch-list"><span class="menu-num">08</span>Get in touch<span class="menu-touch-arrow" aria-hidden="true"></span></button>
-          <div class="menu-touch-panel">
-            <ul class="menu-touch-list" id="menu-touch-list">
-              <li><a href="connect#tour">Book a tour</a></li>
-              <li><a href="connect#space">Hire the studio</a></li>
-              <li><a href="connect#enquire">Send a message</a></li>
-              <li><a href="connect#subscribe">Join the mailing list</a></li>
-            </ul>
-          </div>
-        </li>
-      </ol>
-    </nav>
-
-    <div class="site-menu-extra">
-      <div>
-        <p class="site-menu-label">Visit</p>
-        <p>Deepdene VIC 3103</p>
-        <p>Open daily, 10am&ndash;9pm</p>
-        <p><a href="https://www.instagram.com/the_stables_of_melbourne/" target="_blank" rel="noopener">Instagram</a></p>
-      </div>
-    </div>
-  </aside>
-
-  <a class="scroll-ring" href="https://iview.abc.net.au/video/DO2550H002S00?utm_content=link&amp;utm_medium=content_shared" aria-label="Watch The Stables of Melbourne on ABC iview">
-    <span class="scroll-ring-text" aria-hidden="true">AS SEEN ON ABC • AS SEEN ON ABC • </span>
-  </a>
-
-  <script src="content.js" data-then="script.js community.js">
-</script>
-
 </body>
 </html>
