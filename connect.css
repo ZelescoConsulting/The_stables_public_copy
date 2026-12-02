@@ -1028,3 +1028,9 @@ body.cx-panel-open {
   outline: 2px dashed currentColor;
   outline-offset: 4px;
 }
+.connect-signup .signup-form { border-bottom-color: var(--color-ink); }
+.connect-signup .signup-form:focus-within { border-bottom-color: var(--color-crimson); }
+.connect-signup .signup-form input { color: var(--color-ink); }
+.connect-signup .signup-form input::placeholder { color: var(--color-muted); }
+.connect-signup .signup-submit { color: var(--color-crimson); }
+.connect-signup .signup-submit:hover { color: var(--color-ink); }
