@@ -1059,56 +1059,38 @@ function fillShoots(shoots) {
   row.innerHTML = photos.map(function (p) { return imgTag(p.photo, 700, p.photo_description, focusAttr(p.photo_focus)); }).join("");
 }
 
-function fillCommunity(albums, stories) {
-  const albumBox = document.querySelector(".community-albums");
-  if (albumBox && albums) {
-    const list = shown(albums).filter(function (a) {
-      return String(a.community || "").toLowerCase() === "yes" &&
-        (a.cover || [].concat(a.photos || []).filter(Boolean).length);
-    }).sort(function (x, y) {
-      return (y.date ? readDate(y.date).getTime() : -Infinity) - (x.date ? readDate(x.date).getTime() : -Infinity);
-    });
-    albumBox.querySelector(".community-album-list").innerHTML = list.map(function (a) {
-      const photos = [].concat(a.photos || []).filter(Boolean);
-      const all = photos.length ? photos : [a.cover];
-      const meta = [albumDate(a), a.space].filter(Boolean).map(esc).join(" &middot; ");
-      return (
-        '<article class="album community-album reveal">' +
-          '<button class="album-open community-album-cover" type="button" aria-label="' + esc("Open the album: " + a.title) + '">' +
-            imgTag(a.cover || photos[0], 1200, a.title, focusAttr(a.cover && a.cover_focus)) +
-          "</button>" +
-          '<div class="community-album-text">' +
-            (meta ? '<p class="album-when">' + meta + "</p>" : "") +
-            "<h3>" + esc(a.title) + "</h3>" +
-            (a.description ? paragraphs(a.description) : "") +
-            '<button class="album-open button button-light" type="button">View the album</button>' +
-          "</div>" +
-          '<div class="album-photos" hidden>' +
-            all.map(function (src, n) {
-              return '<img data-src="' + esc(photoUrl(src, 1600)) + '" alt="' + esc(a.title + ", photo " + (n + 1)) + '">';
-            }).join("") +
-          "</div>" +
-        "</article>"
-      );
-    }).join("");
-    albumBox.hidden = list.length === 0;
-  }
+const GIVING_ALBUMS = 4;
 
-  const voices = document.querySelector(".community-voices");
-  if (voices && stories) {
-    const list = shown(stories.community_stories);
-    voices.querySelector(".story-grid").innerHTML = list.map(function (st, i) {
-      return (
-        '<article class="story-card reveal"' + delay(i) + ">" +
-          (st.photo ? '<div class="story-card-media">' + imgTag(st.photo, 800, st.title, focusAttr(st.photo_focus)) + "</div>" : "") +
-          '<p class="eyebrow eyebrow-dark">' + esc(st.name || "Anonymous") + "</p>" +
-          "<h3>" + esc(st.title) + "</h3>" +
-          '<div class="story-card-text">' + paragraphs(st.story) + "</div>" +
-        "</article>"
-      );
-    }).join("");
-    voices.hidden = list.length === 0;
-  }
+function fillGivingAlbums(albums) {
+  const box = document.querySelector(".giving-albums");
+  if (!box || !albums) return;
+  const list = shown(albums).filter(function (a) {
+    return String(a.community || "").toLowerCase() === "yes" &&
+      (a.cover || [].concat(a.photos || []).filter(Boolean).length);
+  }).sort(function (x, y) {
+    return (y.date ? readDate(y.date).getTime() : -Infinity) - (x.date ? readDate(x.date).getTime() : -Infinity);
+  });
+  box.querySelector(".giving-album-list").innerHTML = list.slice(0, GIVING_ALBUMS).map(function (a, i) {
+    const photos = [].concat(a.photos || []).filter(Boolean);
+    const all = photos.length ? photos : [a.cover];
+    return (
+      '<article class="album giving-album reveal"' + delay(i) + ">" +
+        '<button class="album-open giving-album-cover" type="button" aria-label="' + esc("Open the album: " + a.title) + '">' +
+          imgTag(a.cover || photos[0], 700, "", focusAttr(a.cover && a.cover_focus)) +
+        "</button>" +
+        "<h3>" + esc(a.title) + "</h3>" +
+        (albumDate(a) ? '<p class="giving-album-when">' + esc(albumDate(a)) + "</p>" : "") +
+        '<div class="album-photos" hidden>' +
+          all.map(function (src, n) {
+            return '<img data-src="' + esc(photoUrl(src, 1600)) + '" alt="' + esc(a.title + ", photo " + (n + 1)) + '">';
+          }).join("") +
+        "</div>" +
+      "</article>"
+    );
+  }).join("");
+  const more = box.querySelector(".giving-albums-all");
+  if (more && list.length > GIVING_ALBUMS) more.innerHTML = "See all " + list.length + " &rarr;";
+  box.hidden = list.length === 0;
 }
 
 function fillStudio(studio) {
@@ -1230,11 +1212,11 @@ function fillStories(stories) {
     about: !!document.querySelector("[data-about-part]"),
     home: !!document.querySelector(".hero"),
     events: !!document.querySelector(".next-event, .event-list"),
-    albums: !!document.querySelector(".album-grid, .community-albums"),
+    albums: !!document.querySelector(".album-grid, .giving-albums"),
     shoots: !!document.querySelector("[data-shoots-photos]"),
     gallery: !!document.querySelector(".project-grid"),
     spaces: !!document.querySelector(".studio-hire"),
-    stories: !!document.querySelector(".highlights, .community-voices"),
+    stories: !!document.querySelector(".highlights"),
     faq: !!document.querySelector(".faq")
   };
 
@@ -1260,7 +1242,7 @@ function fillStories(stories) {
       function () { fillFaq(data.faq); },
       function () { fillStories(data.stories); },
       function () { fillShoots(data.shoots); },
-      function () { fillCommunity(data.albums, data.stories); }
+      function () { fillGivingAlbums(data.albums); }
     ].forEach(function (fill) {
       try { fill(); } catch (error) { console.warn("Content not loaded:", error); }
     });
