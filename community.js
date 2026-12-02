@@ -1,29 +1,4 @@
-document.querySelectorAll(".has-dropdown").forEach(function (item) {
-  const toggle = item.querySelector(".dropdown-toggle");
-
-  function setOpen(open) {
-    item.classList.toggle("is-open", open);
-    toggle.setAttribute("aria-expanded", open ? "true" : "false");
-  }
-
-  toggle.addEventListener("click", function (event) {
-    event.stopPropagation();
-    setOpen(!item.classList.contains("is-open"));
-  });
-
-  document.addEventListener("click", function (event) {
-    if (!item.contains(event.target)) setOpen(false);
-  });
-
-  item.addEventListener("keydown", function (event) {
-    if (event.key === "Escape") {
-      setOpen(false);
-      toggle.focus();
-    }
-  });
-});
-
-document.querySelectorAll('form[action*="app.kit.com/forms"]').forEach(function (form) {
+document.querySelectorAll('form[action*="app.kit.com/forms"], form[action*="list-manage.com/subscribe"]').forEach(function (form) {
   if (form.dataset.demo === "true") return;
 
   function messageBox() {
@@ -49,6 +24,12 @@ document.querySelectorAll('form[action*="app.kit.com/forms"]').forEach(function 
     if (consent) consent.checked = false;
   }
 
+  function showProblem(text) {
+    const box = messageBox();
+    box.textContent = text;
+    box.hidden = false;
+  }
+
   function sendQuietly() {
     let frame = document.getElementById("signup-frame");
     if (!frame) {
@@ -64,10 +45,41 @@ document.querySelectorAll('form[action*="app.kit.com/forms"]').forEach(function 
     showThanks();
   }
 
+  function sendToMailchimp(done) {
+    const name = "stablesSignup" + Date.now();
+    const data = new URLSearchParams(new FormData(form));
+    const script = document.createElement("script");
+    let finished = false;
+    const finish = function (result) {
+      if (finished) return;
+      finished = true;
+      delete window[name];
+      script.remove();
+      done(result);
+    };
+    window[name] = finish;
+    script.onerror = function () { finish(null); };
+    window.setTimeout(function () { finish(null); }, 8000);
+    script.src = form.action.replace("/subscribe/post?", "/subscribe/post-json?") +
+      "&" + data.toString() + "&c=" + name;
+    document.body.appendChild(script);
+  }
+
   form.addEventListener("submit", function (event) {
     event.preventDefault();
     const button = form.querySelector("[type=submit]");
     if (button) button.disabled = true;
+
+    if (/list-manage\.com/.test(form.action)) {
+      sendToMailchimp(function (result) {
+        if (button) button.disabled = false;
+        if (!result) return sendQuietly();
+        const message = String(result.msg || "").replace(/<[^>]*>/g, "");
+        if (result.result === "success" || /already subscribed/i.test(message)) showThanks();
+        else showProblem(message || "Sorry, that didn't work. Please check your email address.");
+      });
+      return;
+    }
 
     fetch(form.action, {
       method: "POST",

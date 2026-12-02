@@ -3,6 +3,8 @@ const CAL_LINKS = {
   studio:  "https://cal.com/house-stables-of-melbourne/hire-the-house"
 };
 
+Object.assign(CAL_LINKS, window.STABLES_BOOKING || {});
+
 const BOOKING_STYLE = "own";
 
 const CALENDLY_COLOURS = "background_color=1C1C1C&text_color=F5F0E1&primary_color=D6B264";

@@ -359,6 +359,65 @@ function fillSite(site) {
   }
 }
 
+const BOOKING_LINK = /^https:\/\/(app\.)?(cal\.com|calendly\.com)\/[^\s]+$/i;
+
+function tallyId(link) {
+  const text = String(link || "").trim();
+  const m = text.match(/^https:\/\/tally\.so\/(?:r|forms|embed)\/([A-Za-z0-9]+)/i) ||
+            text.match(/^([A-Za-z0-9]{5,10})$/);
+  return m ? m[1] : "";
+}
+
+function mailingForm(service, address) {
+  const text = String(address || "").trim();
+  if (/^mailchimp$/i.test(service)) {
+    const m = text.match(/^https:\/\/[a-z0-9.-]+\.list-manage\.com\/subscribe\/post\?[^\s]*\bu=([a-z0-9]+)[^\s]*\bid=([a-z0-9]+)/i);
+    return m ? { service: "mailchimp", action: text.replace(/&amp;/g, "&"), u: m[1], id: m[2] } : null;
+  }
+  const m = text.match(/^(\d{4,})$/) || text.match(/\/forms\/(\d{4,})/);
+  return m ? { service: "kit", action: "https://app.kit.com/forms/" + m[1] + "/subscriptions" } : null;
+}
+
+function fillServices(services) {
+  if (!services) return;
+
+  const booking = {};
+  if (BOOKING_LINK.test(String(services.tour_link || "").trim())) booking.tour = services.tour_link.trim();
+  if (BOOKING_LINK.test(String(services.studio_link || "").trim())) booking.studio = services.studio_link.trim();
+  window.STABLES_BOOKING = booking;
+
+  const id = tallyId(services.story_form);
+  if (id) {
+    document.querySelectorAll("[data-tally-open]").forEach(function (button) {
+      button.setAttribute("data-tally-open", id);
+    });
+  }
+
+  const mail = mailingForm(services.mailing_service, services.mailing_form);
+  if (!mail) return;
+  document.querySelectorAll("form.signup-form:not([data-demo='true'])").forEach(function (form) {
+    const email = form.querySelector('input[type="email"]');
+    form.action = mail.action;
+    form.dataset.provider = mail.service;
+    if (mail.service === "mailchimp") {
+      if (email) email.name = "EMAIL";
+
+      if (!form.querySelector('[name="b_' + mail.u + "_" + mail.id + '"]')) {
+        const trap = document.createElement("input");
+        trap.type = "text";
+        trap.name = "b_" + mail.u + "_" + mail.id;
+        trap.tabIndex = -1;
+        trap.autocomplete = "off";
+        trap.className = "visually-hidden";
+        trap.setAttribute("aria-hidden", "true");
+        form.appendChild(trap);
+      }
+    } else if (email) {
+      email.name = "email_address";
+    }
+  });
+}
+
 function isRealLink(url) {
   url = String(url || "").trim();
   if (!/^https?:\/\/[^\s\/]+\.[^\s]+$/i.test(url)) return false;
@@ -1217,7 +1276,8 @@ function fillStories(stories) {
     gallery: !!document.querySelector(".project-grid"),
     spaces: !!document.querySelector(".studio-hire"),
     stories: !!document.querySelector(".highlights"),
-    faq: !!document.querySelector(".faq")
+    faq: !!document.querySelector(".faq"),
+    services: !!document.querySelector(".booker, form.signup-form, [data-tally-open]")
   };
 
   const names = Object.keys(needs).filter(function (n) { return needs[n]; });
@@ -1231,6 +1291,7 @@ function fillStories(stories) {
 
     [
       function () { fillSite(data.site); },
+      function () { fillServices(data.services); },
       function () { fillAbout(data.about); },
       function () { fillHomePhotos(data.home); },
       function () { fillHomeEvents(data.events); },
