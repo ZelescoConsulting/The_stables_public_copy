@@ -19,12 +19,12 @@
   "testimonials": [
     {
       "quote": "I finally feel seen.",
-      "credit": "[First name]",
+      "credit": "James",
       "show": true
     },
     {
       "quote": "This place gave me the courage to speak.",
-      "credit": "[First name]",
+      "credit": "Agatha",
       "show": true
     }
   ]
