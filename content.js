@@ -365,27 +365,66 @@ function isRealLink(url) {
   return !/YOUR_|your(page|channel)\b|PHOTOGRAPHER_|_HANDLE|\[|\]|example\.(com|org|net)/i.test(url);
 }
 
-const SOCIAL_SITES = {
-  instagram: /instagram\.com/i,
-  facebook: /facebook\.com/i,
-  youtube: /youtube\.com|youtu\.be/i
+const SOCIAL_PLATFORMS = {
+  Instagram: /instagram\.com/i,
+  Facebook: /facebook\.com|fb\.com/i,
+  YouTube: /youtube\.com|youtu\.be/i,
+  TikTok: /tiktok\.com/i,
+  LinkedIn: /linkedin\.com/i,
+  Pinterest: /pinterest\./i,
+  X: /\/\/(www\.)?(x|twitter)\.com/i,
+  Threads: /threads\.(net|com)/i
 };
 
-function fillSocial(site) {
-  document.querySelectorAll(".site-footer a[href], .site-menu a[href]").forEach(function (a) {
-    const href = a.getAttribute("href") || "";
-    const name = Object.keys(SOCIAL_SITES).find(function (n) { return SOCIAL_SITES[n].test(href); });
-    if (!name) return;
-    const saved = site && typeof site[name] === "string" ? site[name].trim() : null;
-    const url = saved === null ? href : saved;
-    if (isRealLink(url)) {
-      a.setAttribute("href", url);
-    } else {
+function platformOf(url) {
+  return Object.keys(SOCIAL_PLATFORMS).find(function (n) { return SOCIAL_PLATFORMS[n].test(url); });
+}
 
-      const line = a.parentElement && /^(P|LI)$/.test(a.parentElement.tagName) &&
-        a.parentElement.children.length === 1 ? a.parentElement : a;
-      line.remove();
-    }
+function socialLinks(site, pageLinks) {
+  if (site && Array.isArray(site.social) && site.social.length) {
+    return shown(site.social).map(function (s) {
+      const platform = String(s.platform || "").trim();
+      const name = platform && platform !== "Other" ? platform : String(s.name || "").trim();
+      return { name: name || platformOf(String(s.link || "")) || "Link", url: String(s.link || "").trim() };
+    }).filter(function (s) { return isRealLink(s.url); });
+  }
+
+  return pageLinks.map(function (a) {
+    const name = platformOf(a.getAttribute("href") || "");
+    const saved = site && typeof site[name.toLowerCase()] === "string" ? site[name.toLowerCase()].trim() : null;
+    return { name: a.textContent.trim() || name, url: saved === null ? a.getAttribute("href") : saved };
+  }).filter(function (s) { return isRealLink(s.url); });
+}
+
+function fillSocial(site) {
+  let list = null;
+  document.querySelectorAll(".site-footer, .site-menu").forEach(function (area) {
+    const found = Array.prototype.filter.call(area.querySelectorAll("a[href]"), function (a) {
+      return platformOf(a.getAttribute("href") || "");
+    });
+    if (!found.length) return;
+    if (!list) list = socialLinks(site, found);
+
+    const lineOf = function (a) {
+      const p = a.parentElement;
+      return p && /^(P|LI)$/.test(p.tagName) && p.children.length === 1 ? p : a;
+    };
+    const first = lineOf(found[0]);
+    const tag = first === found[0] ? null : first.tagName.toLowerCase();
+    list.forEach(function (s) {
+      const link = document.createElement("a");
+      link.href = s.url;
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = s.name;
+      let line = link;
+      if (tag) {
+        line = document.createElement(tag);
+        line.appendChild(link);
+      }
+      first.parentNode.insertBefore(line, first);
+    });
+    found.forEach(function (a) { lineOf(a).remove(); });
   });
 }
 
