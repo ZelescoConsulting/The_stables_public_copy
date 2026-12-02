@@ -1,9 +1,16 @@
 {
-  "crest": "images/stables-logo.png",
+  "crest": "/images/uploads/stables-logo.png",
   "name": "The Stables of Melbourne",
   "contact_art": "/images/uploads/558776352-122147768684687631-5965994166443419685-n.jpg",
   "contact_art_style": "Photo",
   "placeholders": "Hide",
+  "social": [
+    {
+      "platform": "Facebook",
+      "link": "https://www.facebook.com/profile.php?id=61570628939676",
+      "show": "Yes"
+    }
+  ],
   "partners": [
     {
       "name": "Vogue magazine",
