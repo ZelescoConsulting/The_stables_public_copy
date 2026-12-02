@@ -1,17 +1,17 @@
 [
   {
     "question": "How do I book?",
-    "answer": "[Explain the booking process: enquiry, confirmation, payment.]",
+    "answer": "Booking is done through the calendar on the contact us page. Booking a tour allows you to pick a time slot to come tour the studio while hire the studio allows you to choose a time to use the studio. Payments are done when you arrive at the studio.",
     "show": true
   },
   {
     "question": "Is a deposit required?",
-    "answer": "[Deposit amount and when it's due.]",
+    "answer": "In some instances, yes. Please get in touch with us before proceeding with a booking to confirm.",
     "show": true
   },
   {
     "question": "What is the cancellation policy?",
-    "answer": "[How much notice is needed, and what happens to the deposit.]",
+    "answer": "Please provide 48 hour notice before cancelling.",
     "show": true
   }
 ]
