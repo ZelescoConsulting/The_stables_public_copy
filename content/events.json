@@ -1,22 +1,7 @@
 [
   {
-    "title": "[Portrait shoot day]",
-    "date": "2026-11-28",
-    "end_date": "2026-11-29",
-    "time": "[10am–4pm]",
-    "where": "The studio",
-    "cost": "[$XX]",
-    "host": "[Photographer]",
-    "description": "[A day of booked portrait sessions with a guest photographer.]",
-    "photo": "/images/uploads/placeholders/pexels-3973940.jpg",
-    "photo_description": "portrait shoot day",
-    "photo_focus": "Centre",
-    "show": "No"
-  },
-  {
     "title": "[Open studio day]",
     "date": "2026-12-05",
-    "end_date": "2026-11-29",
     "time": "[11am–3pm]",
     "where": "The studio",
     "cost": "Free",
@@ -42,7 +27,6 @@
   {
     "title": "[Lighting workshop]",
     "date": "2026-12-12",
-    "end_date": "2026-11-29",
     "time": "[6pm–9pm]",
     "where": "The Stables",
     "cost": "[$XX]",
@@ -68,7 +52,6 @@
   {
     "title": "[Editorial masterclass]",
     "date": "2027-01-16",
-    "end_date": "2026-11-27",
     "time": "[9am–5pm]",
     "where": "The studio",
     "cost": "[$XX]",
@@ -82,7 +65,6 @@
   {
     "title": "[Model test shoots]",
     "date": "2027-01-30",
-    "end_date": "2026-11-27",
     "time": "[Sessions from 10am]",
     "where": "The studio",
     "cost": "[$XX]",
@@ -96,7 +78,6 @@
   {
     "title": "[Fashion collective]",
     "date": "2027-02-13",
-    "end_date": "2026-11-27",
     "time": "[7pm–10pm]",
     "where": "The studio",
     "cost": "[$XX]",

@@ -1,0 +1,20 @@
+{
+  "title": "[Portrait shoot day]",
+  "time": "[10am–4pm]",
+  "where": "The studio",
+  "cost": "[$XX]",
+  "host": "[Photographer]",
+  "description": "[A day of booked portrait sessions with a guest photographer.]",
+  "photo": "/images/uploads/placeholders/pexels-3973940.jpg",
+  "photo_description": "portrait shoot day",
+  "photo_focus": "Centre",
+  "show": "No",
+  "history": [
+    {
+      "date": "2026-11-28",
+      "end_date": "2026-11-29"
+    }
+  ],
+  "times_hosted": 1,
+  "last_hosted": "2026-11-28"
+}
