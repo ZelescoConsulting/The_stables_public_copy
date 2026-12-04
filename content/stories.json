@@ -25,5 +25,13 @@
       "credit": "Agatha",
       "show": true
     }
-  ]
+  ],
+  "group_photo": {
+    "small_heading": "The team making your voice heard",
+    "heading": "Meet the family",
+    "photo": "/images/uploads/ciabella-001.jpg",
+    "photo_description": "Group photo with dream big poster",
+    "photo_focus": "Centre",
+    "show": true
+  }
 }
