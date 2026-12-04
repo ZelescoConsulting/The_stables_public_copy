@@ -193,5 +193,39 @@
     ],
     "photo_description": "Male Model dressed in a tank top and shorts posing in front of a white wall",
     "show": "Yes"
+  },
+  {
+    "title": "Living in a Man's world",
+    "categories": [
+      "personal-branding.json",
+      "editorial.json",
+      "fashion.json"
+    ],
+    "date": "2026-12-04",
+    "photo": "/images/uploads/lucia-2.jpg",
+    "photo_focus": "Top",
+    "photos": [
+      "/images/uploads/lucia-001.jpg",
+      "/images/uploads/lucia-002.jpg",
+      "/images/uploads/lucia-003.jpg",
+      "/images/uploads/lucia-3.jpg",
+      "/images/uploads/lucia-004.jpg",
+      "/images/uploads/lucia-4.jpg",
+      "/images/uploads/lucia-005.jpg",
+      "/images/uploads/lucia-5.jpg",
+      "/images/uploads/lucia-006.jpg",
+      "/images/uploads/lucia-6.jpg",
+      "/images/uploads/lucia-7.jpg",
+      "/images/uploads/lucia-8.jpg",
+      "/images/uploads/lucia-009.jpg",
+      "/images/uploads/lucia-9.jpg",
+      "/images/uploads/lucia-0010.jpg",
+      "/images/uploads/lucia-10.jpg",
+      "/images/uploads/lucia-0011.jpg",
+      "/images/uploads/lucia-11.jpg",
+      "/images/uploads/lucia-0012.jpg"
+    ],
+    "photo_description": "Model taking photos in a suit ",
+    "show": "Yes"
   }
 ]
