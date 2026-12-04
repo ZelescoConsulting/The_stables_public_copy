@@ -137,5 +137,30 @@
     ],
     "photo_description": "Photoshoot in black and white",
     "show": "Yes"
+  },
+  {
+    "title": "Life on the fast lane",
+    "categories": [
+      "editorial.json",
+      "fashion.json"
+    ],
+    "date": "2026-12-04",
+    "photo": "/images/uploads/jesika-21.jpg",
+    "photo_focus": "Centre",
+    "photos": [
+      "/images/uploads/jesika-2.jpg",
+      "/images/uploads/jesika-4.jpg",
+      "/images/uploads/jesika-6.jpg",
+      "/images/uploads/jesika-15.jpg",
+      "/images/uploads/jesika-19.jpg",
+      "/images/uploads/jesika-20.jpg",
+      "/images/uploads/jesika-23.jpg",
+      "/images/uploads/jesika-22.jpg",
+      "/images/uploads/jesika-17.jpg",
+      "/images/uploads/jesika-12.jpg",
+      "/images/uploads/jesika-8.jpg"
+    ],
+    "photo_description": "Model dressed in red posing in front of car or with a clock",
+    "show": "Yes"
   }
 ]
