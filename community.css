@@ -3315,3 +3315,56 @@ img.is-placeholder-box {
     grid-template-columns: 1fr;
   }
 }
+
+.project .album-count {
+  right: auto;
+  left: 1rem;
+  z-index: 2;
+}
+
+.group-photo {
+  padding: var(--section-space) var(--gutter);
+  background-color: var(--color-cream);
+}
+
+.group-photo-inner {
+  max-width: var(--content-width);
+}
+
+.group-photo h2 {
+  margin-bottom: 2.5rem;
+}
+
+.group-photo figure {
+  margin: 0;
+}
+
+.group-photo-frame {
+  aspect-ratio: 16 / 7;
+  overflow: hidden;
+  background-color: var(--color-cream-dark);
+}
+
+.group-photo-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.group-photo figcaption {
+  margin-top: 1rem;
+  font-family: var(--font-heading);
+  font-style: italic;
+  color: var(--color-muted);
+}
+
+@media (max-width: 600px) {
+  .group-photo-frame {
+    aspect-ratio: auto;
+  }
+
+  .group-photo-frame img {
+    height: auto;
+  }
+}

@@ -1228,6 +1228,27 @@ function fillStories(stories) {
     document.querySelector(".testimonials").hidden = list.length === 0;
   }
 
+  const group = document.querySelector(".group-photo");
+  const g = stories.group_photo;
+  if (group) {
+    const on = !!(g && g.photo && isShown(g));
+    group.hidden = !on;
+    if (on) {
+      const words = [
+        [".eyebrow", esc(g.small_heading || "")],
+        ["h2", richText(g.heading || "")],
+        ["figcaption", richText(g.caption || "")]
+      ];
+      words.forEach(function (pair) {
+        const el = group.querySelector(pair[0]);
+        el.innerHTML = pair[1];
+        el.hidden = !pair[1];
+      });
+      group.querySelector(".group-photo-frame").innerHTML =
+        imgTag(g.photo, 1600, g.photo_description || g.heading || "Our community", focusAttr(g.photo_focus));
+    }
+  }
+
   const section = document.querySelector(".community-stories");
   const grid = document.querySelector(".story-grid");
   if (section && grid) {
