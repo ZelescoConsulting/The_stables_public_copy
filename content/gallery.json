@@ -162,5 +162,36 @@
     ],
     "photo_description": "Model dressed in beige in the driver seat of a sports car",
     "show": "Yes"
+  },
+  {
+    "title": "personal branding photoshoot",
+    "categories": [
+      "personal-branding.json"
+    ],
+    "date": "2026-12-04",
+    "photo": "/images/uploads/james-08.jpg",
+    "photo_focus": "Top",
+    "photos": [
+      "/images/uploads/james-01.jpg",
+      "/images/uploads/james-02.jpg",
+      "/images/uploads/james-03.jpg",
+      "/images/uploads/james-04.jpg",
+      "/images/uploads/james-09.jpg",
+      "/images/uploads/james-07.jpg",
+      "/images/uploads/james-06.jpg",
+      "/images/uploads/james-05.jpg",
+      "/images/uploads/james-010.jpg",
+      "/images/uploads/james-011.jpg",
+      "/images/uploads/james-012.jpg",
+      "/images/uploads/james-013.jpg",
+      "/images/uploads/james-014.jpg",
+      "/images/uploads/james-016.jpg",
+      "/images/uploads/james-017.jpg",
+      "/images/uploads/james-018.jpg",
+      "/images/uploads/james-019.jpg",
+      "/images/uploads/james-020.jpg"
+    ],
+    "photo_description": "Male Model dressed in a tank top and shorts posing in front of a white wall",
+    "show": "Yes"
   }
 ]
