@@ -1,7 +1,6 @@
 {
   "golden_child": {
-    "month": "[Month]",
-    "name": "[Name]",
+    "name": "Preeti Kumar",
     "photo": "/images/uploads/whatsapp-image-2025-08-23-at-135652-1-1.jpeg",
     "photo_description": "girl holding frame",
     "photo_focus": "Centre",
@@ -9,11 +8,10 @@
     "show": true
   },
   "misfit_spotlight": {
-    "name": "Testing",
+    "name": "Olivia Bennet",
     "photo": "/images/uploads/2026-11-2318-07.jpg",
     "photo_description": "studio interior",
-    "photo_focus": "Centre",
-    "story": "[Two or three lines from their story.]",
+    "photo_focus": "Top",
     "show": true
   },
   "testimonials": [
