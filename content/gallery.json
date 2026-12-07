@@ -95,6 +95,7 @@
       "/images/uploads/lucia-004.jpg",
       "/images/uploads/lucia-4.jpg",
       "/images/uploads/lucia-005.jpg",
+      "/images/uploads/lucia-10.jpg",
       "/images/uploads/lucia-5.jpg",
       "/images/uploads/lucia-006.jpg",
       "/images/uploads/lucia-6.jpg",
@@ -103,12 +104,11 @@
       "/images/uploads/lucia-009.jpg",
       "/images/uploads/lucia-9.jpg",
       "/images/uploads/lucia-0010.jpg",
-      "/images/uploads/lucia-10.jpg",
       "/images/uploads/lucia-0011.jpg",
       "/images/uploads/lucia-11.jpg",
       "/images/uploads/lucia-0012.jpg"
     ],
     "photo_description": "Model taking photos in a suit ",
-    "show": "Yes"
+    "show": "No"
   }
 ]
