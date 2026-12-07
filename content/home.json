@@ -1,5 +1,4 @@
 {
-  "opening_photo": "/images/uploads/whatsapp-image-2025-08-23-at-135741-1.jpeg",
   "play_video": true,
   "collage": [
     {
@@ -10,12 +9,12 @@
     {
       "photo": "/images/uploads/20240908-tr52812-enhanced-nr-edit.jpg",
       "photo_description": "woman in black jacket posing",
-      "photo_focus": "Right"
+      "photo_focus": "Top"
     },
     {
       "photo": "/images/uploads/chandelier-jpg.jpeg",
       "photo_description": "Chandelier",
-      "photo_focus": "Top"
+      "photo_focus": "Bottom"
     },
     {
       "photo": "/images/uploads/20240908-tr52873-edit.jpg",
